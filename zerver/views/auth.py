@@ -563,9 +563,16 @@ def create_response_for_otp_flow(
         "user_id": user_profile.id,
         "realm": realm_url,
     }
+    # zulip-app-kit: a realm can send its mobile logins back to its own
+    # app instead of the official Zulip app.  REALM_MOBILE_URL_SCHEMES maps
+    # the realm's URL (as before REALM_MOBILE_REMAP_URIS) to the URL scheme
+    # that app registers, which is the app's ID.
+    url_scheme = getattr(settings, "REALM_MOBILE_URL_SCHEMES", {}).get(
+        user_profile.realm.url, "zulip"
+    )
     # We can't use HttpResponseRedirect, since it only allows HTTP(S) URLs
     response = HttpResponse(status=302)
-    response["Location"] = append_url_query_string("zulip://login", urlencode(params))
+    response["Location"] = append_url_query_string(f"{url_scheme}://login", urlencode(params))
 
     return response
 
