@@ -37,7 +37,7 @@ docker-zulip builds Zulip from a Git URL and ref:
 
 ```sh
 docker compose build \
-  --build-arg ZULIP_GIT_URL=https://github.com/level4-kr/zulip.git \
+  --build-arg ZULIP_GIT_URL=https://github.com/level4-kr/level4-zulip.git \
   --build-arg ZULIP_GIT_REF=level4-13.x \
   zulip
 ```
@@ -49,3 +49,5 @@ docker compose build \
 2. Open `https://<org><login_url>?mobile_flow_otp=<64 hex digits>` in a
    browser and finish logging in.
 3. The browser should then try to open `<app id>://login?...`.
+
+A step-by-step guide for server administrators (Korean) is in `SERVER-GUIDE.md`.
