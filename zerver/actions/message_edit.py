@@ -189,6 +189,11 @@ def validate_user_can_edit_message(
     if not user_profile.realm.allow_message_editing:
         raise JsonableError(_("Your organization has turned off message editing"))
 
+    # Level4: organization administrators may edit anyone's message, at any
+    # time; everyone else only their own, within the time limit.
+    if user_profile.is_realm_admin:
+        return
+
     # You cannot edit the content of message sent by someone else.
     if message.sender_id != user_profile.id:
         raise JsonableError(_("You don't have permission to edit this message"))

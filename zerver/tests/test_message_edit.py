@@ -439,7 +439,20 @@ class EditMessageTest(ZulipTestCase):
         )
         self.assert_json_error(result, "You don't have permission to edit this message")
 
+        # Level4: administrators may edit anyone's message.
         self.login("iago")
+        hamlet_msg_id = self.send_stream_message(
+            self.example_user("hamlet"), "Denmark", topic_name="editing", content="before edit"
+        )
+        result = self.client_patch(
+            f"/json/messages/{hamlet_msg_id}",
+            {
+                "content": "content after edit",
+            },
+        )
+        self.assert_json_success(result)
+        self.check_message(hamlet_msg_id, topic_name="editing", content="content after edit")
+
         realm = get_realm("zulip")
         do_set_realm_property(realm, "allow_message_editing", False, acting_user=None)
         result = self.client_patch(
@@ -1410,7 +1423,19 @@ class EditMessageTest(ZulipTestCase):
         # out of time, only topic editing allowed
         set_message_editing_params(True, 120, administrators_system_group)
         do_edit_message_assert_success(id_, "B", True)
-        do_edit_message_assert_error(id_, "C", "The time limit for editing this message has passed")
+        # Level4: administrators are not bound by the time limit; everyone
+        # else is.
+        do_edit_message_assert_success(id_, "C")
+        self.login("hamlet")
+        hamlet_msg_id = self.send_stream_message(
+            self.example_user("hamlet"), "Denmark", content="content", topic_name="topic"
+        )
+        hamlet_message = Message.objects.get(id=hamlet_msg_id)
+        hamlet_message.date_sent -= timedelta(seconds=180)
+        hamlet_message.save()
+        result = self.client_patch(f"/json/messages/{hamlet_msg_id}", {"content": "contentC"})
+        self.assert_json_error(result, "The time limit for editing this message has passed")
+        self.login("iago")
 
         # infinite time, all edits allowed
         set_message_editing_params(True, "unlimited", administrators_system_group)

@@ -522,7 +522,6 @@ class TestTimeTravel(ZulipTestCase):
         """
         Verify if the time limit imposed on message editing is working correctly.
         """
-        iago = self.example_user("iago")
         self.login("iago")
 
         # Set limit to edit message content.
@@ -536,8 +535,12 @@ class TestTimeTravel(ZulipTestCase):
         )
         self.assert_json_success(result)
 
+        # Level4: administrators are not bound by the time limit, so a
+        # member sends and edits the message.
+        hamlet = self.example_user("hamlet")
+        self.login("hamlet")
         sent_message_id = self.send_stream_message(
-            iago,
+            hamlet,
             "Scotland",
             topic_name="lunch",
             content="I want pizza!",
@@ -545,7 +548,7 @@ class TestTimeTravel(ZulipTestCase):
         message_sent_time = timezone_now()
 
         # Verify message sent.
-        message = most_recent_message(iago)
+        message = most_recent_message(hamlet)
         self.assertEqual(message.id, sent_message_id)
         self.assertEqual(message.content, "I want pizza!")
 
@@ -555,7 +558,7 @@ class TestTimeTravel(ZulipTestCase):
             f"/json/messages/{sent_message_id}", {"content": "I want burger!"}
         )
         self.assert_json_success(result)
-        message = most_recent_message(iago)
+        message = most_recent_message(hamlet)
         self.assertEqual(message.id, sent_message_id)
         self.assertEqual(message.content, "I want burger!")
 
@@ -576,6 +579,6 @@ class TestTimeTravel(ZulipTestCase):
                 f"/json/messages/{sent_message_id}", {"content": "I actually want pizza."}
             )
             self.assert_json_error(result, msg="The time limit for editing this message has passed")
-            message = most_recent_message(iago)
+            message = most_recent_message(hamlet)
             self.assertEqual(message.id, sent_message_id)
             self.assertEqual(message.content, "I want burger!")
