@@ -286,18 +286,18 @@ def bimi_svg() -> str:
 
 def wordmark_svg(color: str = BLUE) -> str:
     body = (
-        mark_svg_group(color, "translate(0 2) scale(.5)")
-        + f'<text x="40" y="26" font-family="\'Source Sans 3\', \'Segoe UI\', Helvetica, Arial, sans-serif" '
+        mark_svg_group(color, "translate(-4.2 -1.8) scale(.6)")
+        + f'<text x="36" y="26" font-family="\'Source Sans 3\', \'Segoe UI\', Helvetica, Arial, sans-serif" '
         f'font-size="24" font-weight="600" fill="{color}">{NAME["en"]}</text>'
     )
-    return svg("0 0 176 36", body)
+    return svg("0 0 172 36", body)
 
 
 def favicon_hbs(current: str) -> str:
     """Swap the logo in the unread-count favicon template, keep the rest."""
     start = current.index("    <linearGradient")
     end = current.index("    <text")
-    logo = "    " + mark_svg_group(BLUE, "scale(.25)") + "\n"
+    logo = "    " + mark_svg_group(BLUE, "scale(.2857) translate(-4 -4)") + "\n"
     return current[:start] + logo + current[end:]
 
 
@@ -358,7 +358,7 @@ def logos() -> dict[str, str | bytes]:
         "static/images/logo/zulip-icon-circle.svg": tile_svg("circle"),
         "static/images/logo/zulip-icon-bimi.svg": bimi_svg(),
         "static/images/logo/zulip-org-logo.svg": wordmark_svg(),
-        "static/images/favicon.svg": svg("0 0 64 64", mark_svg_group(BLUE)),
+        "static/images/favicon.svg": svg("4 4 56 56", mark_svg_group(BLUE)),
         "web/images/logo/white-zulip-logo-without-text.svg": svg("0 0 64 64", mark_svg_group("#fff")),
         "web/images/zulip-logo.svg": wordmark_svg(),
         "web/images/emails/logo.svg": svg("0 0 64 64", mark_svg_group(BLUE)),
