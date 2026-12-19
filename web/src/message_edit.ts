@@ -196,8 +196,7 @@ export function is_content_editable(message: Message, edit_limit_seconds_buffer 
     if (
         !is_message_editable_ignoring_permissions(message) ||
         !realm.realm_allow_message_editing ||
-        // Level4: organization administrators may edit anyone's message.
-        !(message.sent_by_me || current_user.is_admin) ||
+        !message.sent_by_me ||
         is_widget_message(message)
     ) {
         return false;
@@ -208,7 +207,6 @@ export function is_content_editable(message: Message, edit_limit_seconds_buffer 
     }
 
     if (
-        current_user.is_admin ||
         realm.realm_message_content_edit_limit_seconds === null ||
         realm.realm_message_content_edit_limit_seconds +
             edit_limit_seconds_buffer +
