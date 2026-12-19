@@ -86,8 +86,19 @@ PROSE = [
     )
 ]
 
-# Web client source: strings are shown, comments do no harm.
+# Web client source: strings are shown; comment lines are left alone.
 SCRIPT = [*files("web/src/**/*.ts", "web/src/**/*.js", exclude=TESTS)]
+
+COMMENT_LINE = re.compile(r"^\s*(//|/?\*)")
+
+
+def rename_script(text: str) -> str:
+    """Rename on code lines; leave comment lines alone."""
+    return "".join(
+        line if COMMENT_LINE.match(line) else rename(line)
+        for line in text.splitlines(keepends=True)
+    )
+
 
 # Python: only strings passed to gettext, plus the few below.
 PYTHON = [
@@ -381,8 +392,10 @@ def main() -> None:
         if new != old:
             changes[path] = new
 
-    for path in PROSE + SCRIPT:
+    for path in PROSE:
         text(path, rename)
+    for path in SCRIPT:
+        text(path, rename_script)
     for path in PYTHON:
         text(path, rename_python)
     for rel, old in PYTHON_LITERALS:
