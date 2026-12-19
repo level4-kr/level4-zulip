@@ -563,18 +563,25 @@ def create_response_for_otp_flow(
         "user_id": user_profile.id,
         "realm": realm_url,
     }
-    # zulip-app-kit: a realm can send its mobile logins back to its own
-    # app instead of the official Zulip app.  REALM_MOBILE_URL_SCHEMES maps
-    # the realm's URL (as before REALM_MOBILE_REMAP_URIS) to the URL scheme
-    # that app registers, which is the app's ID.
-    url_scheme = getattr(settings, "REALM_MOBILE_URL_SCHEMES", {}).get(
-        user_profile.realm.url, "zulip"
-    )
+    url_scheme = mobile_url_scheme(user_profile.realm)
     # We can't use HttpResponseRedirect, since it only allows HTTP(S) URLs
     response = HttpResponse(status=302)
     response["Location"] = append_url_query_string(f"{url_scheme}://login", urlencode(params))
 
     return response
+
+
+def mobile_url_scheme(realm: Realm) -> str:
+    """Level4: the URL scheme of the app that a realm's mobile logins go back to.
+
+    REALM_MOBILE_URL_SCHEMES maps a realm's URL (as before
+    REALM_MOBILE_REMAP_URIS) to the scheme its own app registers, which is
+    the app's ID; MOBILE_URL_SCHEME is the scheme of every other realm on the
+    server, by default the official app's "zulip".
+    """
+    return getattr(settings, "REALM_MOBILE_URL_SCHEMES", {}).get(
+        realm.url, getattr(settings, "MOBILE_URL_SCHEME", "zulip")
+    )
 
 
 @log_view_func
@@ -1270,6 +1277,11 @@ def api_get_server_settings(request: HttpRequest) -> HttpResponse:
             result[settings_item] = context[settings_item]
     # TODO/compatibility: Backwards-compatibility name for realm_url.
     result["realm_uri"] = result["realm_url"]
+    # Level4: where a mobile web login on this realm comes back to, so an app
+    # can wait for the right URL scheme.
+    realm = get_realm_from_request(request)
+    if realm is not None:
+        result["level4_mobile_url_scheme"] = mobile_url_scheme(realm)
     return json_success(request, data=result)
 
 

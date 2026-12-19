@@ -31,6 +31,18 @@ SETTING_REALM_MOBILE_URL_SCHEMES: '{"https://chat.bmi.pusan.ac.kr": "kr.ac.pusan
 In a listed organization, SSO login in the official Zulip app no longer
 comes back to that app. Password login still works there.
 
+`MOBILE_URL_SCHEME` is the scheme of every organization not listed, by
+default `zulip`. A server whose organizations all use one app (Level4 Chat:
+`kr.level4.chat`) sets only that:
+
+```yaml
+SETTING_MOBILE_URL_SCHEME: "kr.level4.chat"
+```
+
+`/api/v1/server_settings` on an organization tells its scheme as
+`level4_mobile_url_scheme`, so an app that serves several servers knows
+which callback to wait for.
+
 ## Building with docker-zulip
 
 docker-zulip builds Zulip from a Git URL and ref:
