@@ -31,19 +31,6 @@ SETTING_REALM_MOBILE_URL_SCHEMES: '{"https://chat.bmi.pusan.ac.kr": "kr.ac.pusan
 In a listed organization, SSO login in the official Zulip app no longer
 comes back to that app. Password login still works there.
 
-## Administrators may edit any message
-
-Upstream, only a message's sender may edit its content, within the
-organization's time limit. Here organization administrators (and owners)
-may edit anyone's message, at any time; `allow_message_editing` still
-applies to them. Everyone else keeps upstream's rules. Deleting is
-unchanged: upstream already lets `can_delete_any_message_group`
-(administrators by default) delete anything.
-
-The change is `validate_user_can_edit_message` in
-`zerver/actions/message_edit.py`, and `is_content_editable` in
-`web/src/message_edit.ts` so the web app offers the edit.
-
 ## Building with docker-zulip
 
 docker-zulip builds Zulip from a Git URL and ref:
