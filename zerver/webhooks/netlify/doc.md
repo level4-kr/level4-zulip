@@ -1,6 +1,6 @@
-# Zulip Netlify integration
+# Level4 Chat Netlify integration
 
-Get Zulip notifications for your Netlify deployments!
+Get Level4 Chat notifications for your Netlify deployments!
 
 {start_tabs}
 

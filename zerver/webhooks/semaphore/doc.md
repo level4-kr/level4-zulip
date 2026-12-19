@@ -1,6 +1,6 @@
-# Zulip Semaphore integration
+# Level4 Chat Semaphore integration
 
-Get Zulip notifications for your Semaphore builds!
+Get Level4 Chat notifications for your Semaphore builds!
 
 {start_tabs}
 
@@ -11,7 +11,7 @@ Get Zulip notifications for your Semaphore builds!
 1. In the **Configuration** section of the sidebar in Semaphore, select
    **Notifications**. Click on **Create New Notification**.
 
-1. Add a name for the notification, such as `Zulip`, and configure any
+1. Add a name for the notification, such as `Level4 Chat`, and configure any
    rules you'd like for the notifications. Add the URL generated above
    to the Webhook **Endpoint** field, and click **Save Changes**.
 

@@ -1,6 +1,6 @@
-# Zulip Radarr integration
+# Level4 Chat Radarr integration
 
-Receive Radarr notifications in Zulip!
+Receive Radarr notifications in Level4 Chat!
 
 {start_tabs}
 
@@ -12,13 +12,13 @@ Receive Radarr notifications in Zulip!
     Click the plus (**+**) icon.
 
 1. Select **Webhook**, and set the name of the webhook to any name of your
-    choice, such as `Zulip`. Select the scenarios you would like to receive
+    choice, such as `Level4 Chat`. Select the scenarios you would like to receive
     notifications for. You may also enter tags if you would like to be
     notified about movies with specific tags.
 
 1. Set **URL** to the URL generated above, and set **Method** to
     **POST**. Leave the **Username** and **Password** fields blank. Click
-    **Save**, which will send a test message to Zulip.
+    **Save**, which will send a test message to Level4 Chat.
 
 {end_tabs}
 

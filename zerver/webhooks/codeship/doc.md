@@ -1,6 +1,6 @@
-# Zulip Codeship integration
+# Level4 Chat Codeship integration
 
-Get notifications about Codeship build statuses in Zulip.
+Get notifications about Codeship build statuses in Level4 Chat.
 
 {start_tabs}
 

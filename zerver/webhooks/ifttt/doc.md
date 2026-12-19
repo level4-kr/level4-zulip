@@ -1,9 +1,9 @@
-# Zulip IFTTT integration
+# Level4 Chat IFTTT integration
 
 IFTTT supports integrations with hundreds of
 [physical and digital products](https://ifttt.com/services), like
 dishwashers, cars, web services, and more. Get IFTTT notifications directly
-in Zulip.
+in Level4 Chat.
 
 {start_tabs}
 
@@ -32,7 +32,7 @@ in Zulip.
 
 {end_tabs}
 
-You're done! You should now receive notifications in Zulip.
+You're done! You should now receive notifications in Level4 Chat.
 
 ### Related documentation
 

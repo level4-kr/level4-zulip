@@ -1,6 +1,6 @@
-# Zulip Open Collective integration
+# Level4 Chat Open Collective integration
 
-Get Zulip notifications for new sign-ups on your **Open Collective** page.
+Get Level4 Chat notifications for new sign-ups on your **Open Collective** page.
 
 {start_tabs}
 

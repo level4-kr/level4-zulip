@@ -4,13 +4,13 @@ title: Non-webhook integrations
 
 [Incoming webhook integrations][incoming-webhooks-overview] are the
 fastest to write, but sometimes a third-party product just doesn't support
-them. Zulip supports several other types of integrations.
+them. Level4 Chat supports several other types of integrations.
 
 * **Python script integrations**
   (examples: SVN, Git), where we can get the service to call our integration
   (by shelling out or otherwise), passing in the required data.  Our preferred
   model for these is to ship these integrations in the
-  [Zulip Python API distribution](https://github.com/zulip/python-zulip-api/tree/main/zulip),
+  [Level4 Chat Python API distribution](https://github.com/zulip/python-zulip-api/tree/main/zulip),
   within the `integrations` directory there.
 
 * **Plugin integrations** (examples:

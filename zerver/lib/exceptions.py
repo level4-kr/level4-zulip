@@ -716,7 +716,7 @@ class RemoteRealmServerMismatchError(JsonableError):  # nocoverage
     @override
     def msg_format() -> str:
         return _(
-            "Your organization is registered to a different Zulip server. Please contact Zulip support for assistance in resolving this issue."
+            "Your organization is registered to a different Level4 Chat server. Please contact Level4 Chat support for assistance in resolving this issue."
         )
 
 

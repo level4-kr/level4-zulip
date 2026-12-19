@@ -1,6 +1,6 @@
-# Zulip AppOptics/Librato integration
+# Level4 Chat AppOptics/Librato integration
 
-Get Zulip notifications for your AppOptics/Librato alerts!
+Get Level4 Chat notifications for your AppOptics/Librato alerts!
 
 {start_tabs}
 
@@ -11,7 +11,7 @@ Get Zulip notifications for your AppOptics/Librato alerts!
 1. Go to your AppOptics/Librato homepage, and click on **Settings**.
    Select **Notification Services**, and click **Webhooks**.
 
-1. Set **Title** to a title of your choice, such as `Zulip`. Set **URL**
+1. Set **Title** to a title of your choice, such as `Level4 Chat`. Set **URL**
    to the URL generated above, and click **Add**. When you create a
    new **Alert**, you can enable this webhook under the **Notification
    Services** tab.

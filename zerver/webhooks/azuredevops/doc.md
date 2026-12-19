@@ -1,6 +1,6 @@
-# Zulip Azure DevOps integration
+# Level4 Chat Azure DevOps integration
 
-Get Azure DevOps notifications in Zulip!
+Get Azure DevOps notifications in Level4 Chat!
 
 {start_tabs}
 

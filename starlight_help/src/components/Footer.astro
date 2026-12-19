@@ -6,14 +6,14 @@ import {CORPORATE_ENABLED, SUPPORT_EMAIL} from "astro:env/client";
     <hr />
     {CORPORATE_ENABLED ? (
         <p>
-            Your feedback helps us make Zulip better for everyone! Please{" "}
+            Your feedback helps us make Level4 Chat better for everyone! Please{" "}
             <a href="/help/contact-support">contact us</a> with questions, suggestions, and feature
             requests.
         </p>
     ) : (
         <p>
             Don't see an answer to your question?{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`}>Contact this Zulip server's administrators</a> for
+            <a href={`mailto:${SUPPORT_EMAIL}`}>Contact this Level4 Chat server's administrators</a> for
             support.
         </p>
     )}

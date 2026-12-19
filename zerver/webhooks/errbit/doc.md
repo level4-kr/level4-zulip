@@ -1,6 +1,6 @@
-# Zulip Errbit integration
+# Level4 Chat Errbit integration
 
-Get Zulip notifications for the Errbit error tracker!
+Get Level4 Chat notifications for the Errbit error tracker!
 
 {start_tabs}
 

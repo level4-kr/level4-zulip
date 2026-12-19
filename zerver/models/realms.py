@@ -459,7 +459,7 @@ class Realm(models.Model):
     # Defaults for new users
     default_language = models.CharField(default="en", max_length=MAX_LANGUAGE_ID_LENGTH)
 
-    ZULIP_DISCUSSION_CHANNEL_NAME = gettext_lazy("Zulip")
+    ZULIP_DISCUSSION_CHANNEL_NAME = gettext_lazy("Level4 Chat")
     ZULIP_SANDBOX_CHANNEL_NAME = gettext_lazy("sandbox")
     DEFAULT_NOTIFICATION_STREAM_NAME = gettext_lazy("general")
     STREAM_EVENTS_NOTIFICATION_TOPIC_NAME = gettext_lazy("channel events")
@@ -493,7 +493,7 @@ class Realm(models.Model):
         on_delete=models.SET_NULL,
     )
 
-    ZULIP_UPDATE_ANNOUNCEMENTS_TOPIC_NAME = gettext_lazy("Zulip updates")
+    ZULIP_UPDATE_ANNOUNCEMENTS_TOPIC_NAME = gettext_lazy("Level4 Chat updates")
     zulip_update_announcements_stream = models.ForeignKey(
         "Stream",
         related_name="+",
@@ -626,8 +626,8 @@ class Realm(models.Model):
         choices=[(t["id"], t["name"]) for t in ORG_TYPES.values()],
     )
 
-    UPGRADE_TEXT_STANDARD = gettext_lazy("Available on Zulip Cloud Standard. Upgrade to access.")
-    UPGRADE_TEXT_PLUS = gettext_lazy("Available on Zulip Cloud Plus. Upgrade to access.")
+    UPGRADE_TEXT_STANDARD = gettext_lazy("Available on Level4 Chat Cloud Standard. Upgrade to access.")
+    UPGRADE_TEXT_PLUS = gettext_lazy("Available on Level4 Chat Cloud Plus. Upgrade to access.")
     # plan_type controls various features around resource/feature
     # limitations for a Zulip organization on multi-tenant installations
     # like Zulip Cloud.
@@ -964,7 +964,7 @@ class Realm(models.Model):
     LOGO_DEFAULT = "D"
     LOGO_UPLOADED = "U"
     LOGO_SOURCES = (
-        (LOGO_DEFAULT, "Default to Zulip"),
+        (LOGO_DEFAULT, "Default to Level4 Chat"),
         (LOGO_UPLOADED, "Uploaded by administrator"),
     )
     logo_source = models.CharField(

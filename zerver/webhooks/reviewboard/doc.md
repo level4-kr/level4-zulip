@@ -1,6 +1,6 @@
-# Zulip Review Board integration
+# Level4 Chat Review Board integration
 
-Get Review Board notifications in Zulip!
+Get Review Board notifications in Level4 Chat!
 
 {start_tabs}
 

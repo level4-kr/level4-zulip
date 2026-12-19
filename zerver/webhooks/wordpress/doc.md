@@ -1,6 +1,6 @@
-# Zulip WordPress integration
+# Level4 Chat WordPress integration
 
-Get WordPress notifications in Zulip!
+Get WordPress notifications in Level4 Chat!
 
 {start_tabs}
 

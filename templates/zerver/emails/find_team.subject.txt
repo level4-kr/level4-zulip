@@ -1,5 +1,5 @@
 {% if account_found %}
-    {{ _("Your Zulip accounts") }}
+    {{ _("Your Level4 Chat accounts") }}
 {% else %}
-    {{ _("No Zulip accounts found") }}
+    {{ _("No Level4 Chat accounts found") }}
 {% endif %}

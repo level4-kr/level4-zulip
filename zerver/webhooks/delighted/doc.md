@@ -1,7 +1,7 @@
-# Zulip Delighted integration
+# Level4 Chat Delighted integration
 
 Get notifications about updates in feedback responses organized by
-Delighted in Zulip.
+Delighted in Level4 Chat.
 
 {start_tabs}
 

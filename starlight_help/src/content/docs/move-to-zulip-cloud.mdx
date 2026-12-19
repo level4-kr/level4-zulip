@@ -1,5 +1,5 @@
 ---
-title: Move from self-hosting to Zulip Cloud
+title: Move from self-hosting to Level4 Chat Cloud
 ---
 
 import {Steps} from "@astrojs/starlight/components";
@@ -8,28 +8,28 @@ import ZulipNote from "../../components/ZulipNote.astro";
 import ZulipTip from "../../components/ZulipTip.astro";
 import AdvantagesOfZulipCloud from "../include/_AdvantagesOfZulipCloud.mdx";
 
-With Zulip's high quality import and export tools, you can always
-move from self-hosting your own Zulip server to using the Zulip
+With Level4 Chat's high quality import and export tools, you can always
+move from self-hosting your own Level4 Chat server to using the Level4 Chat
 Cloud service (and [back](/help/cloud-to-self-hosting)).
 
 ## Process overview
 
-To move your Zulip organization from a self-hosted server to Zulip
+To move your Level4 Chat organization from a self-hosted server to Level4 Chat
 Cloud, you will need to take the following steps, which are described
 in more detail below:
 
 <Steps>
-  1. [Plan the process and coordinate with Zulip support](#plan-the-process-and-coordinate-with-zulip-support).
+  1. [Plan the process and coordinate with Level4 Chat support](#plan-the-process-and-coordinate-with-zulip-support).
   1. [Upgrade your self-hosted server](#upgrade-your-self-hosted-server).
   1. [Export organization data](#export-organization-data).
   1. [Decide how users will log in](#decide-how-users-will-log-in).
 </Steps>
 
-## Plan the process and coordinate with Zulip support
+## Plan the process and coordinate with Level4 Chat support
 
-To import your self-hosted organization into Zulip Cloud, your server will need
-to have the same database format as Zulip Cloud. Zulip Cloud is updated every
-couple of weeks, so it's important to coordinate the timing with Zulip's support
+To import your self-hosted organization into Level4 Chat Cloud, your server will need
+to have the same database format as Level4 Chat Cloud. Level4 Chat Cloud is updated every
+couple of weeks, so it's important to coordinate the timing with Level4 Chat's support
 team.
 
 <Steps>
@@ -39,31 +39,31 @@ team.
      * URL of the organization you plan to migrate
      * Your estimated timeline for generating a data export
      * Any other timing considerations for the transition (e.g., time of day)
-     * If you're planning to purchase the [Zulip Cloud Plus
+     * If you're planning to purchase the [Level4 Chat Cloud Plus
        plan](https://zulip.com/plans), details on the Plus plan features (e.g.,
        authentication methods) you intend to use. These features will be
        configured for your organization as part of the import process.
 </Steps>
 
-Zulip's support team will coordinate with you to make the transition with
+Level4 Chat's support team will coordinate with you to make the transition with
 minimal disruption for your team.
 
 ## Upgrade your self-hosted server
 
 You will need to upgrade your server to use the same database format
-as Zulip Cloud, using the published `zulip-cloud-current` branch.
+as Level4 Chat Cloud, using the published `zulip-cloud-current` branch.
 
 <Steps>
   1. [Check](/help/view-zulip-version#view-zulip-server-and-web-app-version) your
-     Zulip server version.
+     Level4 Chat server version.
   1. [Upgrade to the latest maintenance
      release](https://zulip.readthedocs.io/en/stable/production/upgrade.html#upgrading-to-a-release)
-     if you are running an older version of the Zulip server.
+     if you are running an older version of the Level4 Chat server.
   1. [Upgrade](https://zulip.readthedocs.io/en/stable/production/upgrade.html#upgrading-from-a-git-repository)
      to the `zulip-cloud-current` branch.
 </Steps>
 
-For additional support with upgrading from an older version of Zulip, contact
+For additional support with upgrading from an older version of Level4 Chat, contact
 [sales@zulip.com](mailto:sales@zulip.com) for paid support options.
 
 ## Export organization data
@@ -71,17 +71,17 @@ For additional support with upgrading from an older version of Zulip, contact
 <Steps>
   1. Make sure you [have a
      plan](#plan-the-process-and-coordinate-with-zulip-support) for when the
-     import into Zulip Cloud will take place.
-  1. Announce the migration and schedule Zulip downtime for your team.
+     import into Level4 Chat Cloud will take place.
+  1. Announce the migration and schedule Level4 Chat downtime for your team.
   1. [Follow these instructions](https://zulip.readthedocs.io/en/stable/production/export-and-import.html#data-export)
-     to export your Zulip data.
+     to export your Level4 Chat data.
   1. Send an email to [support@zulip.com](mailto:support@zulip.com) with:
      * Your data export file (`.tar.gz` format).
-     * The subdomain you would like to use for your organization. Your Zulip
+     * The subdomain you would like to use for your organization. Your Level4 Chat
        Cloud organization will be hosted at `<subdomain>.zulipchat.com`.
 </Steps>
 
-Zulip's support team will let you know when the data import process is complete.
+Level4 Chat's support team will let you know when the data import process is complete.
 
 ## Decide how users will log in
 
@@ -114,19 +114,19 @@ initial password.
 ### Manual password resets
 
 Alternatively, users can reset their own passwords by following the instructions
-on your Zulip organization's login page.
+on your Level4 Chat organization's login page.
 
-## Advantages of Zulip Cloud
+## Advantages of Level4 Chat Cloud
 
 <AdvantagesOfZulipCloud />
 
 ## Related articles
 
-* [Choosing between Zulip Cloud and self-hosting](/help/zulip-cloud-or-self-hosting)
-* [Zulip Cloud billing](/help/zulip-cloud-billing)
-* [Upgrade Zulip server](https://zulip.readthedocs.io/en/stable/production/upgrade.html)
+* [Choosing between Level4 Chat Cloud and self-hosting](/help/zulip-cloud-or-self-hosting)
+* [Level4 Chat Cloud billing](/help/zulip-cloud-billing)
+* [Upgrade Level4 Chat server](https://zulip.readthedocs.io/en/stable/production/upgrade.html)
 * [Export your organization](/help/export-your-organization)
-* [Zulip data export tool][data-export]
-* [Move from Zulip Cloud to self-hosting](/help/cloud-to-self-hosting)
+* [Level4 Chat data export tool][data-export]
+* [Move from Level4 Chat Cloud to self-hosting](/help/cloud-to-self-hosting)
 
 [data-export]: https://zulip.readthedocs.io/en/stable/production/export-and-import.html#data-export

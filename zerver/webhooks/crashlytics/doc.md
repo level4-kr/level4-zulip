@@ -1,6 +1,6 @@
-# Zulip Crashlytics integration
+# Level4 Chat Crashlytics integration
 
-Get notifications about Crashlytics issues in Zulip.
+Get notifications about Crashlytics issues in Level4 Chat.
 
 {start_tabs}
 

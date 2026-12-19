@@ -1,6 +1,6 @@
-# Zulip GitHub Actions integration
+# Level4 Chat GitHub Actions integration
 
-Get Zulip notifications from GitHub Actions workflow runs!
+Get Level4 Chat notifications from GitHub Actions workflow runs!
 
 {start_tabs}
 
@@ -66,7 +66,7 @@ Get Zulip notifications from GitHub Actions workflow runs!
 
 * [Configuring the Send Message Action][README]
 
-* [Zulip GitHub Actions repository][repo]
+* [Level4 Chat GitHub Actions repository][repo]
 
 * [GitHub integration](/integrations/github)
 

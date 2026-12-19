@@ -1,21 +1,21 @@
-# Zulip Hello World integration
+# Level4 Chat Hello World integration
 
-Learn how Zulip integrations work with this simple Hello World example!
+Learn how Level4 Chat integrations work with this simple Hello World example!
 
-This webhook is Zulip's official [example integration][incoming-webhooks-walkthrough].
+This webhook is Level4 Chat's official [example integration][incoming-webhooks-walkthrough].
 
 {start_tabs}
 
 1. The Hello World webhook will use the `test` channel, which is created
-    by default in the Zulip development environment. If you are running
-    Zulip in production, you should make sure that this channel exists.
+    by default in the Level4 Chat development environment. If you are running
+    Level4 Chat in production, you should make sure that this channel exists.
 
 1. {!create-an-incoming-webhook.md!}
 
 1. {!generate-webhook-url-basic.md!}
 
 1. To trigger a notification using this example webhook, you can use
-    `send_webhook_fixture_message` from a [Zulip development
+    `send_webhook_fixture_message` from a [Level4 Chat development
     environment](https://zulip.readthedocs.io/en/latest/development/overview.html):
 
     ```

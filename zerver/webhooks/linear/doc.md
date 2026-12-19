@@ -1,6 +1,6 @@
-# Zulip Linear integration
+# Level4 Chat Linear integration
 
-Get Linear notifications in Zulip!
+Get Linear notifications in Level4 Chat!
 
 {start_tabs}
 

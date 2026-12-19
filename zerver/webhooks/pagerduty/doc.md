@@ -1,6 +1,6 @@
-# Zulip PagerDuty integration
+# Level4 Chat PagerDuty integration
 
-Get Zulip notifications for your PagerDuty services!
+Get Level4 Chat notifications for your PagerDuty services!
 
 {start_tabs}
 

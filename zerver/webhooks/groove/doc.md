@@ -1,6 +1,6 @@
-# Zulip Groove integration
+# Level4 Chat Groove integration
 
-Get Zulip notifications for your Groove events!
+Get Level4 Chat notifications for your Groove events!
 
 {start_tabs}
 

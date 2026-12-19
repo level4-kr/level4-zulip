@@ -1,39 +1,39 @@
 # API changelog
 
-This page documents changes to the Zulip Server API over time. See
-also the [Zulip release lifecycle][release-lifecycle] for background
-on why this API changelog is important, and the [Zulip server
+This page documents changes to the Level4 Chat Server API over time. See
+also the [Level4 Chat release lifecycle][release-lifecycle] for background
+on why this API changelog is important, and the [Level4 Chat server
 changelog][server-changelog].
 
 The API feature levels system used in this changelog is designed to
-make it possible to write API clients, such as the Zulip mobile and
-terminal apps, that work with a wide range of Zulip server
-versions. Every change to the Zulip API is recorded briefly here and
+make it possible to write API clients, such as the Level4 Chat mobile and
+terminal apps, that work with a wide range of Level4 Chat server
+versions. Every change to the Level4 Chat API is recorded briefly here and
 with full details in **Changes** entries in the API documentation for
 the modified endpoint(s).
 
-When using an API endpoint whose behavior has changed, Zulip API
+When using an API endpoint whose behavior has changed, Level4 Chat API
 clients should check the `zulip_feature_level` field, present in the
 [`GET /server_settings`](/api/get-server-settings) and [`POST
 /register`](/api/register-queue) responses, to determine the API
-format used by the Zulip server that they are interacting with.
+format used by the Level4 Chat server that they are interacting with.
 
-## Changes in Zulip 13.0
+## Changes in Level4 Chat 13.0
 
 **Feature level 517**
 
-No changes; API feature level used for the Zulip 13.0 release.
+No changes; API feature level used for the Level4 Chat 13.0 release.
 
 **Feature level 516**
 
 * `PATCH /bots/{bot_id}`: A bot's owner can no longer change the bot's
   owner, unless they are an organization administrator. This change was
-  also backported to the Zulip 12.x series, at feature level 501.
+  also backported to the Level4 Chat 12.x series, at feature level 501.
 
 * [`POST /users/{user_id}/reactivate`](/api/reactivate-user): Reactivating
   a bot whose owner is deactivated, which makes the acting user the bot's
   owner, now also regenerates the bot's API key. This change was also
-  backported to the Zulip 12.x series, at feature level 501.
+  backported to the Level4 Chat 12.x series, at feature level 501.
 
 **Feature level 515**
 
@@ -158,12 +158,12 @@ No changes; API feature level used for the Zulip 13.0 release.
   boolean field to the export objects returned. It is `true`
   for records that were carried across a realm import; the export
   happened on a previous server, so its tarball is no longer stored
-  on this server. This change was also backported to the Zulip 12.x
+  on this server. This change was also backported to the Level4 Chat 12.x
   series, at feature level 499.
 * [`DELETE /export/realm/{export_id}`](/api/delete-realm-export): Export
   records with the `export_from_prior_server` field set to `true` cannot
   be deleted, as the server has no exported data to delete for them. This
-  change was also backported to the Zulip 12.x series, at feature level 499.
+  change was also backported to the Level4 Chat 12.x series, at feature level 499.
 
 **Feature level 505**
 
@@ -179,7 +179,7 @@ No changes; API feature level used for the Zulip 13.0 release.
 * [`POST /register`](/api/register-queue), [`GET /events`](/api/get-events):
   The `require_e2ee_push_notifications` realm setting, when enabled,
   now completely disables legacy push notifications rather than sending
-  them with redacted content. This change was also backported to the Zulip
+  them with redacted content. This change was also backported to the Level4 Chat
   12.x series, at feature level 500.
 
 **Feature level 503**
@@ -189,9 +189,9 @@ No changes; API feature level used for the Zulip 13.0 release.
 
 **Feature level 502**
 
-No changes; start of Zulip 13.0 development branch.
+No changes; start of Level4 Chat 13.0 development branch.
 
-## Changes in Zulip 12.4
+## Changes in Level4 Chat 12.4
 
 **Feature level 501**
 
@@ -204,7 +204,7 @@ No changes; start of Zulip 13.0 development branch.
   owner, now also regenerates the bot's API key. Backported change from
   feature level 516.
 
-## Changes in Zulip 12.1
+## Changes in Level4 Chat 12.1
 
 **Feature level 500**
 
@@ -226,11 +226,11 @@ No changes; start of Zulip 13.0 development branch.
   be deleted, as the server has no exported data to delete for them.
   Backported change from feature level 506.
 
-## Changes in Zulip 12.0
+## Changes in Level4 Chat 12.0
 
 **Feature level 498**
 
-No changes; API feature level used for the Zulip 12.0 release.
+No changes; API feature level used for the Level4 Chat 12.0 release.
 
 **Feature level 497**
 
@@ -557,7 +557,7 @@ No changes; API feature level used for the Zulip 12.0 release.
 **Feature level 461**
 
 * [`GET /events`](/api/get-events): `realm_bot` update events are
-  now sent when a bot's Zulip display email address is changed.
+  now sent when a bot's Level4 Chat display email address is changed.
 
 **Feature level 460**
 
@@ -731,7 +731,7 @@ element to plain escaped text.
 
 * [`GET /events`](/api/get-events): The deprecated `update_display_settings`
   and `update_global_notifications` event types are no longer sent to any
-  clients. These legacy event types were deprecated in Zulip 5.0 (feature
+  clients. These legacy event types were deprecated in Level4 Chat 5.0 (feature
   level 89) and replaced by the [`user_settings` event
   type](/api/get-events#user_settings-update).
 
@@ -839,11 +839,11 @@ group DM conversations.
 Feature levels 421-424 reserved for future use in 11.x maintenance
 releases.
 
-## Changes in Zulip 11.0
+## Changes in Level4 Chat 11.0
 
 **Feature level 421**
 
-No changes; API feature level used for the Zulip 11.0 release.
+No changes; API feature level used for the Level4 Chat 11.0 release.
 
 **Feature level 420**
 
@@ -1114,9 +1114,9 @@ No changes; API feature level used for the Zulip 11.0 release.
 
 * [Markdown message
   formatting](/api/message-formatting#removed-features): Previously,
-  Zulip's Markdown syntax had special support for previewing Dropbox
+  Level4 Chat's Markdown syntax had special support for previewing Dropbox
   albums. Dropbox albums no longer exist, and links to Dropbox folders
-  now consistently use Zulip's standard open graph preview markup.
+  now consistently use Level4 Chat's standard open graph preview markup.
 
 **Feature level 394**
 
@@ -1301,18 +1301,18 @@ No changes; API feature level used for the Zulip 11.0 release.
 Feature levels 373-376 reserved for future use in 10.x maintenance
 releases.
 
-## Changes in Zulip 10.1
+## Changes in Level4 Chat 10.1
 
 **Feature level 372**
 
 * [`POST /typing`](/api/set-typing-status): The `"(no topic)"` value
   when used for `topic` parameter is now interpreted as an empty string.
 
-## Changes in Zulip 10.0
+## Changes in Level4 Chat 10.0
 
 **Feature level 371**
 
-No changes; feature level used for Zulip 10.0 release.
+No changes; feature level used for Level4 Chat 10.0 release.
 
 **Feature level 370**
 
@@ -1590,7 +1590,7 @@ No changes; feature level used for Zulip 10.0 release.
 * `POST /remotes/server/register/transfer`,
   `POST /remotes/server/register/verify_challenge`,
   `POST /zulip-services/verify/{access_token}/`: Added new API
-  endpoints for transferring Zulip services registrations.
+  endpoints for transferring Level4 Chat services registrations.
 * `POST /remotes/server/register`: Added new response format for
   hostnames that are already registered.
 
@@ -2228,7 +2228,7 @@ No changes; feature level used for Zulip 10.0 release.
 
 * [`POST /users/{user_id}/subscription`](/api/subscribe): In the response,
   users are identified by their numeric user ID rather than by their
-  Zulip API email address.
+  Level4 Chat API email address.
 
 **Feature level 288**
 
@@ -2247,7 +2247,7 @@ No changes; feature level used for Zulip 10.0 release.
   formatting](/api/message-formatting#images): Added
   `data-original-dimensions` attributes to placeholder images
   (`image-loading-placeholder`), containing the dimensions of the
-  original image. This change was also backported to the Zulip 9.x
+  original image. This change was also backported to the Level4 Chat 9.x
   series, at feature level 278.
 
 **Feature level 286**
@@ -2315,7 +2315,7 @@ No changes; feature level used for Zulip 10.0 release.
 Feature level 279 is reserved for future use in 9.x maintenance
 releases.
 
-## Changes in Zulip 9.2
+## Changes in Level4 Chat 9.2
 
 **Feature level 278**
 
@@ -2325,11 +2325,11 @@ releases.
   (`image-loading-placeholder`), containing the dimensions of the
   original image. Backported change from feature level 287.
 
-## Changes in Zulip 9.0
+## Changes in Level4 Chat 9.0
 
 **Feature level 277**
 
-No changes; feature level used for Zulip 9.0 release.
+No changes; feature level used for Level4 Chat 9.0 release.
 
 **Feature level 276**
 
@@ -2507,8 +2507,8 @@ No changes; feature level used for Zulip 9.0 release.
   to be displayed to clients is sent. Onboarding step now has one-time
   notices as the only valid type. Prior to this, both hotspots and
   one-time notices were valid types of onboarding steps. There is no compatibility
-  support, as we expect that only official Zulip clients will interact with
-  this data. Currently, no client other than the Zulip web app uses this.
+  support, as we expect that only official Level4 Chat clients will interact with
+  this data. Currently, no client other than the Level4 Chat web app uses this.
 
 **Feature level 258**
 
@@ -2540,7 +2540,7 @@ No changes; feature level used for Zulip 9.0 release.
 
 **Feature level 255**
 
-* "Stream" was renamed to "Channel" across strings in the Zulip API
+* "Stream" was renamed to "Channel" across strings in the Level4 Chat API
   and UI. Clients supporting a range of server versions are encouraged
   to use different strings based on the server's API feature level for
   consistency. Note that feature level marks the strings transition
@@ -2645,7 +2645,7 @@ No changes; feature level used for Zulip 9.0 release.
   respectively, to use a dictionary rather than a boolean as the value
   for each authentication method. The new dictionaries are more
   extensively and contain fields indicating whether the backend is
-  unavailable to the current realm due to Zulip Cloud plan
+  unavailable to the current realm due to Level4 Chat Cloud plan
   restrictions or any other reason.
 
 **Feature level 242**
@@ -2653,7 +2653,7 @@ No changes; feature level used for Zulip 9.0 release.
 * [`POST /register`](/api/register-queue), [`POST /events`](/api/get-events),
   `PATCH /realm`: Added `zulip_update_announcements_stream_id` realm setting,
   which is the ID of the of the stream to which automated messages announcing
-  new features or other end-user updates about the Zulip software are sent.
+  new features or other end-user updates about the Level4 Chat software are sent.
 
 **Feature level 241**
 
@@ -2673,11 +2673,11 @@ No changes; feature level used for Zulip 9.0 release.
 Feature levels 238-239 are reserved for future use in 8.x maintenance
 releases.
 
-## Changes in Zulip 8.0
+## Changes in Level4 Chat 8.0
 
 **Feature level 237**
 
-No changes; feature level used for Zulip 8.0 release.
+No changes; feature level used for Level4 Chat 8.0 release.
 
 **Feature level 236**
 
@@ -2718,7 +2718,7 @@ No changes; feature level used for Zulip 8.0 release.
   existing users) and hotspots (which are used in new user tutorials).
   This endpoint marks both types of onboarding steps, i.e. `hotspot`
   and `one_time_notice`, as read by the user. There is no compatibility
-  support for `/users/me/hotspots` as no client other than the Zulip
+  support for `/users/me/hotspots` as no client other than the Level4 Chat
   web app used the endpoint prior to these changes.
 
 **Feature level 232**
@@ -2918,7 +2918,7 @@ No changes; feature level used for Zulip 8.0 release.
   optional parameter, `stream_id`. Now, `to` is used only for `"direct"` type.
   In the case of `"stream"` type, `stream_id` and `topic` are used.
 
-* Note that stream typing notifications were not enabled in any Zulip client
+* Note that stream typing notifications were not enabled in any Level4 Chat client
   prior to feature level 215.
 
 **Feature level 214**
@@ -2958,7 +2958,7 @@ No changes; feature level used for Zulip 8.0 release.
   This replaces the use of `"result": "partially_completed"` (introduced
   in feature levels 154 and 153), so that these endpoints now send a
   `result` string of either `"success"` or `"error"`, like the rest of
-  the Zulip API.
+  the Level4 Chat API.
 
 **Feature level 210**
 
@@ -3171,11 +3171,11 @@ No changes; feature level used for Zulip 8.0 release.
 Feature levels 186-187 are reserved for future use in 7.x maintenance
 releases.
 
-## Changes in Zulip 7.0
+## Changes in Level4 Chat 7.0
 
 **Feature level 185**
 
-No changes; feature level used for Zulip 7.0 release.
+No changes; feature level used for Level4 Chat 7.0 release.
 
 **Feature level 184**
 
@@ -3217,7 +3217,7 @@ No changes; feature level used for Zulip 7.0 release.
 
 * [`POST /invites`](/api/send-invites): Added support for invitations specifying
   the empty list as the user's initial stream subscriptions. Previously, this
-  returned an error. This change was also backported to Zulip 6.2, and
+  returned an error. This change was also backported to Level4 Chat 6.2, and
   is available at feature levels 157-158 as well.
 
 **Feature level 179**
@@ -3253,7 +3253,7 @@ No changes; feature level used for Zulip 7.0 release.
   The `dm` operator replaces and deprecates the `pm-with` operator.
   The `is:dm` filter replaces and deprecates the `is:private` filter.
   The `dm-including` operator replaces and deprecates the `group-pm-with`
-  operator. Because existing Zulip messages may have links with these
+  operator. Because existing Level4 Chat messages may have links with these
   legacy filters, they are still supported for backwards-compatibility.
 
 **Feature level 176**
@@ -3449,20 +3449,20 @@ No changes; feature level used for Zulip 7.0 release.
 Feature level 158 is reserved for future use in 6.x maintenance
 releases.
 
-## Changes in Zulip 6.2
+## Changes in Level4 Chat 6.2
 
 **Feature level 157**
 
 * [`POST /invites`](/api/send-invites): Added support for invitations specifying
   the empty list as the user's initial stream subscriptions. Previously, this
-  returned an error. This change was backported from the Zulip 7.0
+  returned an error. This change was backported from the Level4 Chat 7.0
   branch, and thus is available at feature levels 157-158 and 180+.
 
-## Changes in Zulip 6.0
+## Changes in Level4 Chat 6.0
 
 **Feature level 156**
 
-No changes; feature level used for Zulip 6.0 release.
+No changes; feature level used for Level4 Chat 6.0 release.
 
 **Feature level 155**
 
@@ -3686,7 +3686,7 @@ the user's profile.
 * [`POST /register`](/api/register-queue),
   [`GET /events`](/api/get-events), `PATCH /realm`: Added realm setting
   `want_advertise_in_communities_directory` for organizations to give
-  permission to be advertised in the Zulip communities directory.
+  permission to be advertised in the Level4 Chat communities directory.
 
 **Feature level 128**
 
@@ -3730,11 +3730,11 @@ the user's profile.
 Feature levels 123-124 are reserved for future use in 5.x maintenance
 releases.
 
-## Changes in Zulip 5.0
+## Changes in Level4 Chat 5.0
 
 **Feature level 122**
 
-No changes; feature level used for Zulip 5.0 release.
+No changes; feature level used for Level4 Chat 5.0 release.
 
 **Feature level 121**
 
@@ -4015,7 +4015,7 @@ No changes; feature level used for Zulip 5.0 release.
   field to the `restart` event.
 * [`GET /server_settings`](/api/get-server-settings): Added
   `zulip_merge_base` to the responses which can be used to
-  make "About Zulip" widgets in clients.
+  make "About Level4 Chat" widgets in clients.
 
 **Feature level 87**
 
@@ -4171,11 +4171,11 @@ No changes; feature level used for Zulip 5.0 release.
 Feature levels 66-69 are reserved for future use in 4.x maintenance
 releases.
 
-## Changes in Zulip 4.0
+## Changes in Level4 Chat 4.0
 
 **Feature level 65**
 
-No changes; feature level used for Zulip 4.0 release.
+No changes; feature level used for Level4 Chat 4.0 release.
 
 **Feature level 64**
 
@@ -4443,7 +4443,7 @@ user to be a stream administrator at this feature level.
 Feature levels 28 and 29 are reserved for future use in 3.x bug fix
 releases.
 
-## Changes in Zulip 3.1
+## Changes in Level4 Chat 3.1
 
 **Feature level 27**
 
@@ -4458,11 +4458,11 @@ releases.
 * [`GET /messages`](/api/get-messages) : Removed `short_name` field from
   `display_recipient` array objects.
 
-## Changes in Zulip 3.0
+## Changes in Level4 Chat 3.0
 
 **Feature level 25**
 
-No changes; feature level used for Zulip 3.0 release.
+No changes; feature level used for Level4 Chat 3.0 release.
 
 **Feature level 24**
 
@@ -4472,8 +4472,8 @@ No changes; feature level used for Zulip 3.0 release.
 
 **Feature level 23**
 
-* `GET/PUT/POST /users/me/pointer`: Removed.  Zulip 3.0 removes the
-  `pointer` concept from Zulip; this legacy data structure was
+* `GET/PUT/POST /users/me/pointer`: Removed.  Level4 Chat 3.0 removes the
+  `pointer` concept from Level4 Chat; this legacy data structure was
   replaced by tracking unread messages and loading views centered on
   the first unread message.
 
@@ -4488,7 +4488,7 @@ No changes; feature level used for Zulip 3.0 release.
   relevant).
 * [`GET /invites`](/api/get-invites): Now encodes the user ID of the person
    who created the invitation as `invited_by_user_id`, replacing the previous
-   `ref` field (which had that user's Zulip display email address).
+   `ref` field (which had that user's Level4 Chat display email address).
 * [`POST /register`](/api/register-queue): The encoding of an
   unlimited `realm_message_retention_days` in the response was changed
   from `null` to `-1`.
@@ -4526,7 +4526,7 @@ No changes; feature level used for Zulip 3.0 release.
 **Feature level 16**
 
 * [`GET /users/me`](/api/get-own-user): Removed `pointer` from the response,
-  as the "pointer" concept is being removed in Zulip.
+  as the "pointer" concept is being removed in Level4 Chat.
 * Changed the rendered HTML markup for mentioning a time to use the
   `<time>` HTML tag.  It is OK for clients to ignore the previous time
   mention markup, as the feature was not advertised before this change.
@@ -4585,7 +4585,7 @@ No changes; feature level used for Zulip 3.0 release.
 * [`POST /users/me/subscriptions`](/api/subscribe), [`DELETE
   /users/me/subscriptions`](/api/unsubscribe): Other users to
   subscribe/unsubscribe, declared in the `principals` parameter, can
-  now be referenced by user_id, rather than Zulip display email
+  now be referenced by user_id, rather than Level4 Chat display email
   address.
 * [`PATCH /messages/{message_id}`](/api/update-message): Added
   `send_notification_to_old_thread` and
@@ -4642,7 +4642,7 @@ No changes; feature level used for Zulip 3.0 release.
   `server_inline_url_embed_preview`, `server_avatar_changes_disabled` and
   `server_name_changes_disabled` fields are now available via
   `POST /register` to make them accessible to all the clients;
-  they were only internally available to Zulip's web app prior to this.
+  they were only internally available to Level4 Chat's web app prior to this.
 
 **Feature level 3**
 
@@ -4701,7 +4701,7 @@ No changes; feature level used for Zulip 3.0 release.
 * [`GET /user_uploads/{realm_id_str}/{filename}`](/api/get-file-temporary-url):
   New endpoint added for requesting a temporary URL for an uploaded
   file that does not require authentication to access (e.g., for passing
-  from a Zulip desktop, mobile, or terminal app to the user's default
+  from a Level4 Chat desktop, mobile, or terminal app to the user's default
   browser).
 * [`POST /register`](/api/register-queue), [`GET /events`](/api/get-events),
   `PATCH /realm`: Nobody added as an option for the realm setting
@@ -4719,7 +4719,7 @@ No changes; feature level used for Zulip 3.0 release.
   `PATCH /realm`: None added as an option for the realm setting
   `video_chat_provider` to disable video call UI.
 
-## Changes in Zulip 2.1
+## Changes in Level4 Chat 2.1
 
 * [`POST /register`](/api/register-queue): Added
   `realm_default_external_accounts` to endpoint response.
@@ -4767,7 +4767,7 @@ No changes; feature level used for Zulip 3.0 release.
   `is_muted` (with the opposite meaning).
 * Custom profile fields: Added `EXTERNAL_ACCOUNT` field type.
 
-## Changes in Zulip 2.0
+## Changes in Level4 Chat 2.0
 
 * [`PATCH /users/me/subscriptions/muted_topics`](/api/mute-topic):
   Added support for using stream IDs to specify the stream in which to

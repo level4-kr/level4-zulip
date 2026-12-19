@@ -1,6 +1,6 @@
-# Zulip Updown integration
+# Level4 Chat Updown integration
 
-See Updown reports in Zulip!
+See Updown reports in Level4 Chat!
 
 {start_tabs}
 

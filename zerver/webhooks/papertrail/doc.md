@@ -1,6 +1,6 @@
-# Zulip Papertrail integration
+# Level4 Chat Papertrail integration
 
-Get Zulip notifications for your Papertrail logs!
+Get Level4 Chat notifications for your Papertrail logs!
 
 {start_tabs}
 

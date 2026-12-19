@@ -451,7 +451,7 @@ export async function initialize_everything(state_data) {
             - some fairly dynamic data, like which of
               the other users are "present"
 
-        Except for the actual Zulip messages, basically
+        Except for the actual Level4 Chat messages, basically
         any data that you see in the app soon after page
         load comes from `state_data`.
 
@@ -824,7 +824,7 @@ export async function initialize_everything(state_data) {
 function show_try_zulip_modal() {
     const modal_content_html = render_try_zulip_modal();
     dialog_widget.launch({
-        modal_title_text: i18n.$t({defaultMessage: "Welcome to the Zulip development community!"}),
+        modal_title_text: i18n.$t({defaultMessage: "Welcome to the Level4 Chat development community!"}),
         modal_content_html,
         modal_submit_button_text: i18n.$t({defaultMessage: "Let's go!"}),
         on_click() {

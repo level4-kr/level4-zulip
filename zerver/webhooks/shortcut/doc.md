@@ -1,6 +1,6 @@
-# Zulip Shortcut integration
+# Level4 Chat Shortcut integration
 
-Get Zulip notifications for your Shortcut Stories and Epics!
+Get Level4 Chat notifications for your Shortcut Stories and Epics!
 
 {start_tabs}
 

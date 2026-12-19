@@ -25,7 +25,7 @@ Handlebars.Utils.escapeExpression = (value: unknown): string => {
         value !== undefined &&
         !(typeof value === "object" && value !== null && "toHTML" in value)
     ) {
-        blueslip.error(`Cannot use a value of type ${typeof value} in a Zulip Handlebars template`);
+        blueslip.error(`Cannot use a value of type ${typeof value} in a Level4 Chat Handlebars template`);
     }
     // Upstream type annotation incorrectly requires string
     // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
@@ -42,7 +42,7 @@ Handlebars.Utils.isEmpty = (value: unknown): boolean => {
         (typeof value !== "object" || Array.isArray(value))
     ) {
         blueslip.error(
-            `Cannot test a value of type ${typeof value} in a Zulip Handlebars template`,
+            `Cannot test a value of type ${typeof value} in a Level4 Chat Handlebars template`,
         );
     }
     return orig_is_empty(value);
@@ -52,7 +52,7 @@ Handlebars.helpers["each"] = function (context, options): unknown {
     /* istanbul ignore if */
     if (!Array.isArray(context)) {
         blueslip.error(
-            `Cannot loop over a value of type ${Object.prototype.toString.call(context)} in a Zulip Handlebars template`,
+            `Cannot loop over a value of type ${Object.prototype.toString.call(context)} in a Level4 Chat Handlebars template`,
         );
     }
     return orig_each.call(this, context, options);
@@ -62,7 +62,7 @@ Handlebars.helpers["if"] = function (conditional, options): unknown {
     /* istanbul ignore if */
     if (typeof conditional === "number") {
         blueslip.error(
-            `Cannot test a value of type ${typeof conditional} in a Zulip Handlebars template`,
+            `Cannot test a value of type ${typeof conditional} in a Level4 Chat Handlebars template`,
         );
     }
     return orig_if.call(this, conditional, options);
@@ -72,7 +72,7 @@ Handlebars.helpers["unless"] = function (conditional, options): unknown {
     /* istanbul ignore if */
     if (typeof conditional === "number") {
         blueslip.error(
-            `Cannot test a value of type ${typeof conditional} in a Zulip Handlebars template`,
+            `Cannot test a value of type ${typeof conditional} in a Level4 Chat Handlebars template`,
         );
     }
     return orig_unless.call(this, conditional, options);

@@ -1,6 +1,6 @@
-# Zulip GoCD integration
+# Level4 Chat GoCD integration
 
-Get GoCD notifications in Zulip!
+Get GoCD notifications in Level4 Chat!
 
 {start_tabs}
 

@@ -1,6 +1,6 @@
-# Zulip Rundeck integration
+# Level4 Chat Rundeck integration
 
-Receive Rundeck job notifications in Zulip!
+Receive Rundeck job notifications in Level4 Chat!
 
 {start_tabs}
 

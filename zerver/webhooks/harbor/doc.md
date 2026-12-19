@@ -1,6 +1,6 @@
-# Zulip Harbor integration
+# Level4 Chat Harbor integration
 
-Get Zulip notifications for your [Harbor](https://goharbor.io/) projects!
+Get Level4 Chat notifications for your [Harbor](https://goharbor.io/) projects!
 
 Harbor's webhooks feature is available in version 1.9 and later.
 

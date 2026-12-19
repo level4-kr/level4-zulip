@@ -7,7 +7,7 @@ bot's config file.
 
 With this API, you can:
 
-* intercept, view, and process messages sent by users on Zulip.
+* intercept, view, and process messages sent by users on Level4 Chat.
 * send out new messages as replies to the processed messages.
 
 With this API, you cannot:
@@ -46,13 +46,13 @@ def usage(self):
 
 ## handle_message
 
-`handle_message(self, message, bot_handler)`: Handle a Zulip message.
+`handle_message(self, message, bot_handler)`: Handle a Level4 Chat message.
 
 ### Arguments
 
 * `self`: The instance the method is called on
 
-* `message`: A dictionary describing a Zulip message
+* `message`: A dictionary describing a Level4 Chat message
 
 * `bot_handler`: Used to interact with the server, e.g., to send a message
 
@@ -100,24 +100,24 @@ bot_handler.send_message(dict(
 
 ## bot_handler.send_reply
 
-`bot_handler.send_reply(message, response)`: Reply to a Zulip message,
+`bot_handler.send_reply(message, response)`: Reply to a Level4 Chat message,
 i.e., the response will be sent to the same place that the original
-Zulip message was sent to.
+Level4 Chat message was sent to.
 
 ### Arguments
 
-* `message`: A dictionary containing information on the Zulip message
+* `message`: A dictionary containing information on the Level4 Chat message
   to respond to (provided by `handle_message`)
 * `response`: A string with the response message from the bot
 
 ## bot_handler.react
 
 `bot_handler.react(message, emoji_name)`: Add an emoji reaction to a
-Zulip message.
+Level4 Chat message.
 
 ### Arguments
 
-* `message`: A dictionary containing information on the Zulip message
+* `message`: A dictionary containing information on the Level4 Chat message
   that the bot is reacting to (provided by `handle_message`)
 * `emoji_name`: A string with the name of the emoji reaction to add
 
@@ -151,7 +151,7 @@ bot code to persistently store data.
 
 The interface for doing this is `bot_handler.storage`.
 
-The data is stored in the Zulip Server's database. Each bot user has
+The data is stored in the Level4 Chat Server's database. Each bot user has
 an independent storage quota available to it.
 
 ### Performance considerations
@@ -303,7 +303,7 @@ with use_storage(bot_handler.storage, ["foo", "bar"]) as cache:
  site=<dev-url>
 ```
 
-* **key**: The API key for the bot (this is how Zulip knows
+* **key**: The API key for the bot (this is how Level4 Chat knows
   the request is from an authorized user).
 * **email**: The email address of the bot, e.g., `some-bot@zulip.com`.
 * **site**: Your development environment URL. If you are working on a

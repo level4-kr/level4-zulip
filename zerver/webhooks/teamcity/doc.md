@@ -1,6 +1,6 @@
-# Zulip TeamCity integration
+# Level4 Chat TeamCity integration
 
-Get Zulip notifications for your TeamCity builds!
+Get Level4 Chat notifications for your TeamCity builds!
 
 {start_tabs}
 
@@ -33,9 +33,9 @@ Get Zulip notifications for your TeamCity builds!
 
 ### Personal Builds
 
-When a user runs a personal build in TeamCity, if Zulip can map their
-TeamCity username to a Zulip user (by matching it to a Zulip user's
-email address or full name), then that Zulip user will receive a direct
+When a user runs a personal build in TeamCity, if Level4 Chat can map their
+TeamCity username to a Level4 Chat user (by matching it to a Level4 Chat user's
+email address or full name), then that Level4 Chat user will receive a direct
 message with the result of their personal build.
 
 ### Related documentation

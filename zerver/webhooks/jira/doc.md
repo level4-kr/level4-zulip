@@ -1,13 +1,13 @@
-# Zulip Jira integration
+# Level4 Chat Jira integration
 
-Get Zulip notifications for your Jira projects!
+Get Level4 Chat notifications for your Jira projects!
 
 !!! tip ""
 
     If you also configure a [custom profile
     field](/help/custom-profile-fields) for Atlassian Cloud account IDs,
     this integration will refer to Jira users using
-    [Zulip silent mentions](/help/mention-a-user-or-group#silently-mention-a-user),
+    [Level4 Chat silent mentions](/help/mention-a-user-or-group#silently-mention-a-user),
     rather than their Jira display name. See [how to find Atlassian
     account IDs][atlassian-account-id].
 
@@ -25,7 +25,7 @@ Get Zulip notifications for your Jira projects!
    scroll down, and under **Advanced**, click **WebHooks**. Click
    **+ Create a WebHook**.
 
-1. Set **Name** to a name of your choice, such as `Zulip`. Set
+1. Set **Name** to a name of your choice, such as `Level4 Chat`. Set
    **Status** to **Enabled**, and set **URL** to the URL generated
    above. Select the [events](#filtering-incoming-events) you'd like
    to be notified about, and click **Create**.

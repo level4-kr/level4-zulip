@@ -1,13 +1,13 @@
-# Zulip Errbot integration
+# Level4 Chat Errbot integration
 
-Run your favorite chatbot in Zulip!
+Run your favorite chatbot in Level4 Chat!
 
 {start_tabs}
 
 1. [Install errbot][install-errbot], and follow the instructions to set up a
    `config.py`.
 
-1. Clone the [Errbot integration package for Zulip][errbot-package]
+1. Clone the [Errbot integration package for Level4 Chat][errbot-package]
    repository somewhere convenient, and install the requirements listed in
    `errbot-backend-zulip/requirements.txt`.
 
@@ -18,7 +18,7 @@ Run your favorite chatbot in Zulip!
 
         import logging
 
-        BACKEND = 'Zulip'
+        BACKEND = 'Level4 Chat'
 
         BOT_EXTRA_BACKEND_DIR = r'<path/to/errbot-backend-zulip>'
         BOT_DATA_DIR = r'<path/to/your/errbot/data/directory>'
@@ -39,14 +39,14 @@ Run your favorite chatbot in Zulip!
     Sections you need to edit are marked with `<>`. Replace the `<...>`
     placeholders with your own values, removing the `<` and `>` brackets.
 
-    Use the details of the Zulip bot created above for the `BOT_IDENTITY`
+    Use the details of the Level4 Chat bot created above for the `BOT_IDENTITY`
     and `BOT_PREFIX` sections.
 
 1. [Start ErrBot][start-errbot].
 
 !!! tip ""
 
-    ErrBot uses the term "Rooms" for Zulip channels.
+    ErrBot uses the term "Rooms" for Level4 Chat channels.
 
 {end_tabs}
 
@@ -57,7 +57,7 @@ Run your favorite chatbot in Zulip!
 ### Related documentation
 
 - [Errbot Documentation](https://errbot.readthedocs.io/en/latest/)
-- [Errbot integration package for Zulip][errbot-package]
+- [Errbot integration package for Level4 Chat][errbot-package]
 - [Python bindings Configuration][config-python-bindings]
 
 [install-errbot]: https://errbot.readthedocs.io/en/latest/user_guide/setup.html

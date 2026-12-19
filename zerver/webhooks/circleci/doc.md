@@ -1,6 +1,6 @@
-# Zulip CircleCI integration
+# Level4 Chat CircleCI integration
 
-Zulip supports integration with CircleCI and can notify you of your
+Level4 Chat supports integration with CircleCI and can notify you of your
 job and workflow statuses. This integration currently supports using
 CircleCI with GitHub, BitBucket and GitLab.
 

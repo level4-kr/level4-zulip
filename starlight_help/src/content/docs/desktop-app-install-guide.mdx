@@ -1,5 +1,5 @@
 ---
-title: Installing the Zulip desktop app
+title: Installing the Level4 Chat desktop app
 ---
 
 import {Steps, TabItem, Tabs} from "@astrojs/starlight/components";
@@ -8,8 +8,8 @@ import ZulipNote from "../../components/ZulipNote.astro";
 import ZulipTip from "../../components/ZulipTip.astro";
 import AppWillUpdateTip from "../include/_AppWillUpdateTip.mdx";
 
-The Zulip desktop app comes with native desktop notifications, support for
-multiple Zulip accounts, and a dedicated tray icon.
+The Level4 Chat desktop app comes with native desktop notifications, support for
+multiple Level4 Chat accounts, and a dedicated tray icon.
 
 Installing the latest stable release is recommended for most users. For an early
 look at the newest features, consider the [beta
@@ -24,7 +24,7 @@ releases](#install-a-beta-release).
     #### Disk image *(recommended)*
 
     <Steps>
-      1. Download [Zulip for macOS](https://zulip.com/apps/mac).
+      1. Download [Level4 Chat for macOS](https://zulip.com/apps/mac).
       1. Open the file, and drag the app into the **Applications** folder.
     </Steps>
 
@@ -32,7 +32,7 @@ releases](#install-a-beta-release).
 
     <Steps>
       1. Run the command `brew install --cask zulip` from a terminal.
-      1. Run Zulip from **Applications**.
+      1. Run Level4 Chat from **Applications**.
     </Steps>
 
     You can run the command `brew upgrade zulip` to immediately upgrade the app.
@@ -44,8 +44,8 @@ releases](#install-a-beta-release).
     <AppWillUpdateTip />
 
     <Steps>
-      1. Download and run [Zulip for Windows](https://zulip.com/apps/windows).
-      1. Run Zulip from the **Start** menu.
+      1. Download and run [Level4 Chat for Windows](https://zulip.com/apps/windows).
+      1. Run Level4 Chat from the **Start** menu.
     </Steps>
 
     #### Offline installer *(for isolated networks)*
@@ -60,7 +60,7 @@ releases](#install-a-beta-release).
          (common), or [zulip-x.x.x-ia32.msi][latest] for 32-bit (rare).
       1. Copy the installer file to the machine you want to install the app
          on, and open it there.
-      1. Run Zulip from the **Start** menu.
+      1. Run Level4 Chat from the **Start** menu.
     </Steps>
   </TabItem>
 
@@ -84,9 +84,9 @@ releases](#install-a-beta-release).
          sudo apt update
          sudo apt install zulip
          ```
-         These commands set up the Zulip Desktop APT repository and its signing
-         key, and then install the Zulip client.
-      1. Run Zulip from your app launcher, or with `zulip` from a terminal.
+         These commands set up the Level4 Chat Desktop APT repository and its signing
+         key, and then install the Level4 Chat client.
+      1. Run Level4 Chat from your app launcher, or with `zulip` from a terminal.
     </Steps>
 
     #### AppImage *(recommended for all other distros)*
@@ -94,23 +94,23 @@ releases](#install-a-beta-release).
     <AppWillUpdateTip />
 
     <Steps>
-      1. Download [Zulip for Linux](https://zulip.com/apps/linux).
+      1. Download [Level4 Chat for Linux](https://zulip.com/apps/linux).
       1. Make the file executable, with
          `chmod a+x Zulip-x.x.x-x86_64.AppImage` from a terminal (replace
          `x.x.x` with the actual app version of the downloaded file).
       1. Run the file from your app launcher, or from a terminal. This file is the
-         Zulip app, so no installation is required.
+         Level4 Chat app, so no installation is required.
     </Steps>
 
     #### Snap
 
     <Steps>
       1. Make sure [snapd](https://docs.snapcraft.io/core/install) is installed.
-      1. Execute following command to install Zulip:
+      1. Execute following command to install Level4 Chat:
          ```bash
          sudo snap install zulip
          ```
-      1. Run Zulip from your app launcher, or with `zulip` from a terminal.
+      1. Run Level4 Chat from your app launcher, or with `zulip` from a terminal.
     </Steps>
 
     #### Flathub
@@ -119,11 +119,11 @@ releases](#install-a-beta-release).
       1. Make sure you have [Flatpak](https://flathub.org/setup) installed on your
          system.
       1. Use the following command from the official
-         [Flathub page](https://flathub.org/apps/org.zulip.Zulip) to install Zulip:
+         [Flathub page](https://flathub.org/apps/org.zulip.Zulip) to install Level4 Chat:
          ```bash
          flatpak install flathub org.zulip.Zulip
          ```
-      1. After the installation is complete, you can run Zulip using the following
+      1. After the installation is complete, you can run Level4 Chat using the following
          command:
          ```bash
          flatpak run org.zulip.Zulip
@@ -141,11 +141,11 @@ Get a peek at new features before they're released!
     <AppWillUpdateTip />
 
     <Steps>
-      1. Go to the [Zulip releases][release-list] page on GitHub, and find the latest
+      1. Go to the [Level4 Chat releases][release-list] page on GitHub, and find the latest
          version tagged with the “Pre-release” label.
       1. If there's a **Pre-release** that's more recent than the [latest release][latest],
-         download the appropriate Zulip beta installer or app for your system.
-      1. To install and run Zulip, refer to the instructions for your operating
+         download the appropriate Level4 Chat beta installer or app for your system.
+      1. To install and run Level4 Chat, refer to the instructions for your operating
          system in the [Install the latest release](#install-the-latest-release)
          section above.
     </Steps>
@@ -158,7 +158,7 @@ Get a peek at new features before they're released!
       `sudo apt update && sudo apt upgrade`.
     </ZulipTip>
 
-    #### You don't have the Zulip app installed
+    #### You don't have the Level4 Chat app installed
 
     <Steps>
       1. Enter the following commands into a terminal:
@@ -170,12 +170,12 @@ Get a peek at new features before they're released!
          sudo apt update
          sudo apt install zulip
          ```
-         These commands set up the Zulip Desktop beta APT repository and its signing
-         key, and then install the Zulip beta client.
-      1. Run Zulip from your app launcher, or with `zulip` from a terminal.
+         These commands set up the Level4 Chat Desktop beta APT repository and its signing
+         key, and then install the Level4 Chat beta client.
+      1. Run Level4 Chat from your app launcher, or with `zulip` from a terminal.
     </Steps>
 
-    #### You already have the Zulip app installed
+    #### You already have the Level4 Chat app installed
 
     <Steps>
       1. Enter the following commands into a terminal:
@@ -184,9 +184,9 @@ Get a peek at new features before they're released!
          sudo apt update
          sudo apt install zulip
          ```
-         These commands set up the Zulip Desktop beta APT repository, and then
-         install the Zulip beta client.
-      1. Run Zulip from your app launcher, or with `zulip` from a terminal.
+         These commands set up the Level4 Chat Desktop beta APT repository, and then
+         install the Level4 Chat beta client.
+      1. Run Level4 Chat from your app launcher, or with `zulip` from a terminal.
     </Steps>
   </TabItem>
 </Tabs>
@@ -199,4 +199,4 @@ Get a peek at new features before they're released!
 
 * [Connect through a proxy](/help/connect-through-a-proxy)
 * [Use a custom certificate](/help/custom-certificates)
-* [View Zulip version](/help/view-zulip-version)
+* [View Level4 Chat version](/help/view-zulip-version)

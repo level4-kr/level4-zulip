@@ -1,6 +1,6 @@
-# Zulip Gitea integration
+# Level4 Chat Gitea integration
 
-Receive Gitea notifications in Zulip!
+Receive Gitea notifications in Level4 Chat!
 
 {start_tabs}
 

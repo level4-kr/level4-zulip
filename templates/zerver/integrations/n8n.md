@@ -1,7 +1,7 @@
-# Zulip n8n integration
+# Level4 Chat n8n integration
 
 n8n supports integrations with
-[hundreds of popular products](https://n8n.io/integrations/). Use the Zulip
+[hundreds of popular products](https://n8n.io/integrations/). Use the Level4 Chat
 action node in n8n workflows to send notifications, manage messages, users,
 and channels.
 
@@ -12,14 +12,14 @@ and channels.
 1. [Download the `zuliprc` file](/help/manage-a-bot#download-zuliprc-configuration-file)
    for the bot you created above.
 
-1. Open your n8n workflow, and add the **Zulip** action node.
+1. Open your n8n workflow, and add the **Level4 Chat** action node.
 
-1. Click **Set up credential**, and enter the **URL** for your Zulip
+1. Click **Set up credential**, and enter the **URL** for your Level4 Chat
    organization, the bot's **email address**, and **API key** from the
    `zuliprc` file you downloaded above. Click **Save**, and close the
    credentials modal.
 
-1. Under **Resource**, select the Zulip resource type (message, user, or
+1. Under **Resource**, select the Level4 Chat resource type (message, user, or
    channel). Under **Operation**, select the action to perform on the
    selected resource, and fill out the corresponding parameters.
 
@@ -27,13 +27,13 @@ and channels.
 
 {end_tabs}
 
-You're done! You should now be able to interact with your Zulip organization
+You're done! You should now be able to interact with your Level4 Chat organization
 via n8n workflows.
 
 ### Related documentation
 
-- [n8n Zulip integration][n8n-zulip]
-- [Zulip action node][zulip-node]
+- [n8n Level4 Chat integration][n8n-zulip]
+- [Level4 Chat action node][zulip-node]
 
 [n8n-zulip]: https://n8n.io/integrations/zulip/
 [zulip-node]: https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.zulip/

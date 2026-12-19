@@ -1,1 +1,1 @@
-{% trans %}Zulip digest for {{ realm_name }}{% endtrans %}
+{% trans %}Level4 Chat digest for {{ realm_name }}{% endtrans %}

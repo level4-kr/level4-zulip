@@ -1,6 +1,6 @@
-# Zulip Travis CI integration
+# Level4 Chat Travis CI integration
 
-See your Travis CI build notifications in Zulip!
+See your Travis CI build notifications in Level4 Chat!
 
 {start_tabs}
 

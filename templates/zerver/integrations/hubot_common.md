@@ -1,6 +1,6 @@
-# Zulip {{ integration_display_name }} integration
+# Level4 Chat {{ integration_display_name }} integration
 
-Get Zulip notifications from {{ integration_display_name }} via Hubot!
+Get Level4 Chat notifications from {{ integration_display_name }} via Hubot!
 
 {start_tabs}
 

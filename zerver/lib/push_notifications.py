@@ -2083,7 +2083,7 @@ class FailedToConnectBouncerError(JsonableError):
     @staticmethod
     @override
     def msg_format() -> str:
-        return _("Network error while connecting to Zulip push notification service.")
+        return _("Network error while connecting to Level4 Chat push notification service.")
 
 
 class InternalBouncerServerError(JsonableError):
@@ -2096,7 +2096,7 @@ class InternalBouncerServerError(JsonableError):
     @staticmethod
     @override
     def msg_format() -> str:
-        return _("Internal server error on Zulip push notification service, retry later.")
+        return _("Internal server error on Level4 Chat push notification service, retry later.")
 
 
 class PushNotificationAdminActionRequiredError(JsonableError):

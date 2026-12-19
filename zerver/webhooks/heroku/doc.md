@@ -1,7 +1,7 @@
-# Zulip Heroku integration
+# Level4 Chat Heroku integration
 
-Receive notifications in Zulip whenever a new version of an app
-is pushed to Heroku using the Zulip Heroku plugin!
+Receive notifications in Level4 Chat whenever a new version of an app
+is pushed to Heroku using the Level4 Chat Heroku plugin!
 
 {start_tabs}
 

@@ -1,4 +1,4 @@
-# Use Google Meet as your call provider in Zulip
+# Use Google Meet as your call provider in Level4 Chat
 
 You can configure Google Meet as the call provider for your organization. Users
 will be able to start a Google Meet and invite others using the **add video
@@ -7,14 +7,14 @@ compose box](/help/start-a-call).
 
 !!! warn ""
 
-    **Note:** This is currently only possible on self-hosted Zulip
+    **Note:** This is currently only possible on self-hosted Level4 Chat
     installations.
 
 ## Configure Google Meet as your call provider
 
-By default, Zulip integrates with
+By default, Level4 Chat integrates with
 [Jitsi Meet](https://jitsi.org/jitsi-meet/), a fully-encrypted, 100% open
-source video conferencing solution. You can configure Zulip to use Google Meet
+source video conferencing solution. You can configure Level4 Chat to use Google Meet
 as your call provider instead.
 
 ### Create a Google Cloud OAuth 2.0 app
@@ -26,10 +26,10 @@ Meet REST API.
 
     **Note:** There are two Audience types for Google Cloud OAuth 2.0 apps:
 
-    - **Internal**: Zulip users must have an account in the Google
+    - **Internal**: Level4 Chat users must have an account in the Google
       Workspace organization associated with your Google Cloud OAuth app
       in order to create calls.
-    - **External**: Zulip users just need a regular Google account to
+    - **External**: Level4 Chat users just need a regular Google account to
       create calls, but your Google Cloud OAuth app must go through
       [Google's OAuth verification](https://support.google.com/cloud/answer/13463073?hl=en&ref_topic=13460882&sjid=6878633552635075588-EU)
       process.
@@ -57,12 +57,12 @@ Meet REST API.
     - Choose **Web application** as the application type.
     - Under **Authorized redirect URIs**, add
       `https://zulip.example.com/calls/google_meet/complete`, replacing
-      `zulip.example.com` with your Zulip organization's URL.
+      `zulip.example.com` with your Level4 Chat organization's URL.
     - Note the **Client ID** and **Client Secret** shown after creation.
 
 {end_tabs}
 
-### Configure your Zulip server and organization
+### Configure your Level4 Chat server and organization
 
 {start_tabs}
 
@@ -76,7 +76,7 @@ Meet REST API.
    reflect whether your Google Cloud OAuth client is configured for an
    internal audience, as described above.
 
-1. Restart the Zulip server with
+1. Restart the Level4 Chat server with
    `/home/zulip/deployments/current/scripts/restart-server`.
 
 {settings_tab|organization-settings}

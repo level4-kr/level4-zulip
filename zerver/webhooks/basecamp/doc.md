@@ -1,6 +1,6 @@
-# Zulip Basecamp integration
+# Level4 Chat Basecamp integration
 
-Receive notifications about Basecamp events in Zulip!
+Receive notifications about Basecamp events in Level4 Chat!
 
 {start_tabs}
 

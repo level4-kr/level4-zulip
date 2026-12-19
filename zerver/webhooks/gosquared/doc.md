@@ -1,6 +1,6 @@
-# Zulip GoSquared integration
+# Level4 Chat GoSquared integration
 
-Receive GoSquared notifications in Zulip!
+Receive GoSquared notifications in Level4 Chat!
 
 {start_tabs}
 
@@ -13,7 +13,7 @@ Receive GoSquared notifications in Zulip!
    **Add new**.
 
 1. Set **Webhook URL** to the URL generated above. Set **Name** to a
-   name of your choice, such as `Zulip`. Click **Save Integration**.
+   name of your choice, such as `Level4 Chat`. Click **Save Integration**.
 
 1. In your project's **Settings**, click on **Notifications**. Click
    **Add new notification**.

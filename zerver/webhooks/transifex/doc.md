@@ -1,6 +1,6 @@
-# Zulip Transifex integration
+# Level4 Chat Transifex integration
 
-Get Transifex notifications in Zulip!
+Get Transifex notifications in Level4 Chat!
 
 {start_tabs}
 

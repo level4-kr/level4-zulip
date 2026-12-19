@@ -1,6 +1,6 @@
-# Zulip Discourse integration
+# Level4 Chat Discourse integration
 
-Forward new Discourse posts to Zulip!
+Forward new Discourse posts to Level4 Chat!
 
 {start_tabs}
 
@@ -16,13 +16,13 @@ Forward new Discourse posts to Zulip!
     * `chat_integration_zulip_bot_email_address`: your bot's email
 
 1. Go to the **Plugins** tab, click on **Chat Integration**. Select
-   **Zulip**, and click **Add Channel**.
+   **Level4 Chat**, and click **Add Channel**.
 
 1. Set **Stream** to the [channel](/help/create-a-channel) name that you'd
    like to receive notifications in, set **Subject** to the topic name, and
    click **Save Channel**.
 
-1. To filter the posts you'd like to forward to Zulip,
+1. To filter the posts you'd like to forward to Level4 Chat,
    [configure the rules][configuring-rules] in your Discourse forum's
    **Chat Integrations** panel.
 
@@ -35,7 +35,7 @@ Forward new Discourse posts to Zulip!
 ### Related documentation
 
 - [Discourse Chat Integration][chat-integration]
-- [Discourse's documentation on the Zulip integration][setup-instructions]
+- [Discourse's documentation on the Level4 Chat integration][setup-instructions]
 
 [setup-instructions]: https://meta.discourse.org/t/68501
 [chat-integration]: https://meta.discourse.org/t/discourse-chat-integration/66522

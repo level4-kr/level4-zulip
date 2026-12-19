@@ -1,6 +1,6 @@
-# Zulip Airbyte integration
+# Level4 Chat Airbyte integration
 
-Get Zulip notifications from Airbyte.
+Get Level4 Chat notifications from Airbyte.
 
 {start_tabs}
 

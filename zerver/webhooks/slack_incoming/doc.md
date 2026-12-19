@@ -1,15 +1,15 @@
-# Zulip's Slack-compatible incoming webhook
+# Level4 Chat's Slack-compatible incoming webhook
 
-Zulip can process incoming webhook messages written to work with Slack's
+Level4 Chat can process incoming webhook messages written to work with Slack's
 [incoming webhook API][1]. This makes it easy to quickly move your
-integrations when migrating your organization from Slack to Zulip.
+integrations when migrating your organization from Slack to Level4 Chat.
 
 !!! warn ""
 
      **Note:** In the long term, the recommended approach is to use
-     Zulip's native integrations, which take advantage of Zulip's topics.
+     Level4 Chat's native integrations, which take advantage of Level4 Chat's topics.
      There may also be some quirks when Slack's formatting system is
-     translated into Zulip's.
+     translated into Level4 Chat's.
 
 {start_tabs}
 
@@ -25,11 +25,11 @@ integrations when migrating your organization from Slack to Zulip.
 
 - [Slack's incoming webhook documentation][1]
 
-- [Moving from Slack to Zulip](/help/moving-from-slack)
+- [Moving from Slack to Level4 Chat](/help/moving-from-slack)
 
-- [Forward Slack messages into Zulip](/integrations/slack)
+- [Forward Slack messages into Level4 Chat](/integrations/slack)
 
-- [Forward messages Slack <-> Zulip][2] (both directions)
+- [Forward messages Slack <-> Level4 Chat][2] (both directions)
 
 {!webhooks-url-specification.md!}
 

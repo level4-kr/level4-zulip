@@ -1,12 +1,12 @@
-# Zulip Bitbucket Data Center integration
+# Level4 Chat Bitbucket Data Center integration
 
-Receive Bitbucket Data Center notifications in Zulip!
+Receive Bitbucket Data Center notifications in Level4 Chat!
 
-Zulip supports both Git and Mercurial notifications from Bitbucket.
+Level4 Chat supports both Git and Mercurial notifications from Bitbucket.
 
 !!! warn ""
 
-    For Bitbucket Cloud, see the [Zulip Bitbucket](./bitbucket)
+    For Bitbucket Cloud, see the [Level4 Chat Bitbucket](./bitbucket)
     integration.
 
 {start_tabs}
@@ -23,7 +23,7 @@ Zulip supports both Git and Mercurial notifications from Bitbucket.
         To get notifications for every repository in a project, create
         the webhook in that project's **Project settings** instead.
 
-1. Set **Title** to a title of your choice, such as `Zulip`. Set **URL**
+1. Set **Title** to a title of your choice, such as `Level4 Chat`. Set **URL**
    to the URL generated above, and toggle the **Active** checkbox.
    Select the **Triggers** you'd like to be notified about, and click
    **Save**.

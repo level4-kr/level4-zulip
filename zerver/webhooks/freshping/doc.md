@@ -1,6 +1,6 @@
-# Zulip Freshping integration
+# Level4 Chat Freshping integration
 
-Receive Freshping notifications in Zulip!
+Receive Freshping notifications in Level4 Chat!
 
 {start_tabs}
 

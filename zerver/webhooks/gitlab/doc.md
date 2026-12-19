@@ -1,12 +1,12 @@
-# Zulip GitLab integration
+# Level4 Chat GitLab integration
 
-Receive GitLab notifications in Zulip!
+Receive GitLab notifications in Level4 Chat!
 
 !!! tip ""
 
     If you also configure a [custom profile
     field](/help/custom-profile-fields) for GitLab accounts, this
-    integration will refer to GitLab users using [Zulip silent
+    integration will refer to GitLab users using [Level4 Chat silent
     mentions](/help/mention-a-user-or-group#silently-mention-a-user),
     rather than their GitLab name.
 
@@ -26,12 +26,12 @@ Receive GitLab notifications in Zulip!
    sidebar.  Click on **Webhooks** and select **Add new webhook**.
 
 1. Set **URL** to the URL you generated, and **Name** to a name of your
-   choice, such as `Zulip`. Select the [events](#filtering-incoming-events)
+   choice, such as `Level4 Chat`. Select the [events](#filtering-incoming-events)
    you would like to receive notifications for, and click **Add Webhook**.
 
 !!! warn ""
 
-    **Note**: If your GitLab server and your Zulip server are on a local network
+    **Note**: If your GitLab server and your Level4 Chat server are on a local network
     together, and you're running GitLab 10.5 or newer, you may need to enable
     GitLab's "Allow requests to the local network from hooks and
     services" setting (by default, recent GitLab versions refuse to post

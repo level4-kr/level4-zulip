@@ -1,6 +1,6 @@
-# Zulip Airbrake integration
+# Level4 Chat Airbrake integration
 
-Get Zulip notifications for your Airbrake bug tracker!
+Get Level4 Chat notifications for your Airbrake bug tracker!
 
 {start_tabs}
 

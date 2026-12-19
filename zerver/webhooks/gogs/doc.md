@@ -1,6 +1,6 @@
-# Zulip Gogs integration
+# Level4 Chat Gogs integration
 
-Receive Gogs notifications in Zulip!
+Receive Gogs notifications in Level4 Chat!
 
 {start_tabs}
 

@@ -1,6 +1,6 @@
-# Zulip Raygun integration
+# Level4 Chat Raygun integration
 
-Get Zulip notifications for your Raygun events!
+Get Level4 Chat notifications for your Raygun events!
 
 {start_tabs}
 

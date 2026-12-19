@@ -1,6 +1,6 @@
-# Zulip Mention integration
+# Level4 Chat Mention integration
 
-Get Mention notifications within Zulip via Zapier!
+Get Mention notifications within Level4 Chat via Zapier!
 
 {start_tabs}
 

@@ -1,11 +1,11 @@
-# Zulip Trello integration
+# Level4 Chat Trello integration
 
-Get Zulip notifications from your Trello boards!
+Get Level4 Chat notifications from your Trello boards!
 
 !!! tip ""
 
     [Zapier](./zapier) is usually a simpler way to integrate Trello
-    with Zulip.
+    with Level4 Chat.
 
 {start_tabs}
 

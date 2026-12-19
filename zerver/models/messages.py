@@ -367,7 +367,7 @@ class AbstractEmoji(models.Model):
     REACTION_TYPES = (
         (UNICODE_EMOJI, gettext_lazy("Unicode emoji")),
         (REALM_EMOJI, gettext_lazy("Custom emoji")),
-        (ZULIP_EXTRA_EMOJI, gettext_lazy("Zulip extra emoji")),
+        (ZULIP_EXTRA_EMOJI, gettext_lazy("Level4 Chat extra emoji")),
     )
     reaction_type = models.CharField(default=UNICODE_EMOJI, choices=REACTION_TYPES, max_length=30)
 

@@ -1,6 +1,6 @@
-# Zulip Splunk integration
+# Level4 Chat Splunk integration
 
-See your Splunk Search alerts in Zulip!
+See your Splunk Search alerts in Level4 Chat!
 
 {start_tabs}
 

@@ -1,6 +1,6 @@
-# Zulip Redmine integration
+# Level4 Chat Redmine integration
 
-Get notifications for Redmine issues in Zulip!
+Get notifications for Redmine issues in Level4 Chat!
 
 {start_tabs}
 

@@ -1,6 +1,6 @@
-# Zulip AppVeyor integration
+# Level4 Chat AppVeyor integration
 
-Receive AppVeyor notifications in Zulip!
+Receive AppVeyor notifications in Level4 Chat!
 
 {start_tabs}
 

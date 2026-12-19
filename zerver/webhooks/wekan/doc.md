@@ -1,6 +1,6 @@
-# Zulip Wekan integration
+# Level4 Chat Wekan integration
 
-Get Wekan notifications in Zulip!
+Get Wekan notifications in Level4 Chat!
 
 {start_tabs}
 

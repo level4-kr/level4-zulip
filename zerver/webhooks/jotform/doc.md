@@ -1,6 +1,6 @@
-# Zulip Jotform integration
+# Level4 Chat Jotform integration
 
-Get Zulip notifications for your Jotform responses!
+Get Level4 Chat notifications for your Jotform responses!
 
 {start_tabs}
 
@@ -16,7 +16,7 @@ Get Zulip notifications for your Jotform responses!
 
 !!! tip ""
 
-    By default, the form's title will be used as the Zulip topic.
+    By default, the form's title will be used as the Level4 Chat topic.
 
 {end_tabs}
 

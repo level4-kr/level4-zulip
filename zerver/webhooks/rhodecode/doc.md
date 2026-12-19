@@ -1,6 +1,6 @@
-# Zulip RhodeCode integration
+# Level4 Chat RhodeCode integration
 
-Get RhodeCode notifications in Zulip!
+Get RhodeCode notifications in Level4 Chat!
 
 {start_tabs}
 

@@ -1,6 +1,6 @@
-# Zulip Patreon integration
+# Level4 Chat Patreon integration
 
-Get Patreon notifications in Zulip!
+Get Patreon notifications in Level4 Chat!
 
 {start_tabs}
 

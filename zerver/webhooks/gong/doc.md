@@ -1,6 +1,6 @@
-# Zulip Gong integration
+# Level4 Chat Gong integration
 
-Get notifications about completed Gong calls in Zulip!
+Get notifications about completed Gong calls in Level4 Chat!
 
 {start_tabs}
 
@@ -10,7 +10,7 @@ Get notifications about completed Gong calls in Zulip!
 
 1. From your Gong dashboard, navigate to **Admin center > Settings >
    Ecosystem > Automation rules**. Then, click **+ Add rule** to create a
-   new automation rule for sending call data to Zulip.
+   new automation rule for sending call data to Level4 Chat.
 
 1. Configure the [rule filters][gong-call-search] to specify which calls
    should trigger the webhook, and click **Save**.
@@ -19,7 +19,7 @@ Get notifications about completed Gong calls in Zulip!
    default. Enter the webhook URL generated above, and select **URL
    includes key** for the authentication method.
 
-1. Enter a name (e.g., "Zulip") and description for the automation rule.
+1. Enter a name (e.g., "Level4 Chat") and description for the automation rule.
 
 1. Test the automation by clicking **Test now** with the preselected call
    data. Alternatively, you can choose to **Select a different call** for

@@ -1,6 +1,6 @@
-# Zulip Dropbox integration
+# Level4 Chat Dropbox integration
 
-Get Dropbox notifications in Zulip!
+Get Dropbox notifications in Level4 Chat!
 
 {start_tabs}
 

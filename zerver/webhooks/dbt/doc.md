@@ -1,6 +1,6 @@
-# Zulip dbt integration
+# Level4 Chat dbt integration
 
-Get notifications about dbt cloud job runs in Zulip!
+Get notifications about dbt cloud job runs in Level4 Chat!
 
 {start_tabs}
 
@@ -16,12 +16,12 @@ Get notifications about dbt cloud job runs in Zulip!
    **Notification Settings**, go to the **Webhooks** section, and
    click **Create webhook**.
 
-1. Set **Webhook name** to a name of your choice, such as `Zulip`. Select
+1. Set **Webhook name** to a name of your choice, such as `Level4 Chat`. Select
     the **Events** and **Jobs** you want to receive notifications for,
     and set **Endpoint** to the URL generated above. Click **Save**.
 
 1. Click **Test Endpoint** to send a test notification to
-    your Zulip organization.
+    your Level4 Chat organization.
 
 {end_tabs}
 

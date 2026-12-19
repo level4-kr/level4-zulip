@@ -1,6 +1,6 @@
-# Zulip Statuspage integration
+# Level4 Chat Statuspage integration
 
-Get Zulip notifications for your Statuspage.io subscriptions!
+Get Level4 Chat notifications for your Statuspage.io subscriptions!
 
 {start_tabs}
 

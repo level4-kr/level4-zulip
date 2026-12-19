@@ -1,10 +1,10 @@
-# Zulip Thinkst Canarytoken integration
+# Level4 Chat Thinkst Canarytoken integration
 
-See your Thinkst Canarytoken alerts in Zulip!
+See your Thinkst Canarytoken alerts in Level4 Chat!
 
 This integration works with Canarytokens from
 [canarytokens.org][canarytokens], not Thinkst's paid product. See the
-[Zulip Thinkst integration](/integrations/thinkst) for those!
+[Level4 Chat Thinkst integration](/integrations/thinkst) for those!
 
 {start_tabs}
 

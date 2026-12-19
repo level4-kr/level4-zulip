@@ -113,7 +113,7 @@ export default defineConfig({
                         if (fs.existsSync(iconsPath)) {
                             return await fs.promises.readFile(iconsPath, "utf8");
                         }
-                        throw new Error("Zulip icon not found.");
+                        throw new Error("Level4 Chat icon not found.");
                     },
                 },
                 iconCustomizer(collection, icon, props) {
@@ -165,7 +165,7 @@ export default defineConfig({
             zstd: false,
         }),
         starlight({
-            title: "Zulip help center",
+            title: "Level4 Chat help center",
             favicon: "../static/images/favicon.svg",
             components: {
                 Footer: "./src/components/Footer.astro",
@@ -177,7 +177,7 @@ export default defineConfig({
             customCss: ["./src/styles/main.css"],
             sidebar: [
                 {
-                    label: "Zulip homepage",
+                    label: "Level4 Chat homepage",
                     link: "https://zulip.com",
                     attrs: {
                         class: "external-icon-sidebar",
@@ -206,7 +206,7 @@ export default defineConfig({
                             },
                         },
                         {
-                            label: "Why Zulip",
+                            label: "Why Level4 Chat",
                             link: "https://zulip.com/why-zulip/",
                             attrs: {
                                 class: "external-icon-sidebar",
@@ -216,7 +216,7 @@ export default defineConfig({
                         },
                         "trying-out-zulip",
                         {
-                            label: "Zulip Cloud or self-hosting?",
+                            label: "Level4 Chat Cloud or self-hosting?",
                             link: "/zulip-cloud-or-self-hosting",
                         },
                         "moderating-open-organizations",
@@ -304,7 +304,7 @@ export default defineConfig({
                     ],
                 },
                 {
-                    label: "Guides for mastering Zulip",
+                    label: "Guides for mastering Level4 Chat",
                     items: [
                         "keyboard-shortcuts",
                         "reading-strategies",
@@ -511,7 +511,7 @@ export default defineConfig({
                     ],
                 },
                 {
-                    label: "Zulip administration",
+                    label: "Level4 Chat administration",
                     link: "#",
                     attrs: {
                         class: "non-clickable-sidebar-heading",
@@ -539,11 +539,11 @@ export default defineConfig({
                         "import-from-rocketchat",
                         "export-your-organization",
                         {
-                            label: "Zulip Cloud to self-hosting",
+                            label: "Level4 Chat Cloud to self-hosting",
                             link: "/cloud-to-self-hosting",
                         },
                         {
-                            label: "Self-hosting to Zulip Cloud",
+                            label: "Self-hosting to Level4 Chat Cloud",
                             link: "/self-hosting-to-cloud",
                         },
                     ],
@@ -708,7 +708,7 @@ export default defineConfig({
                         },
                         "gdpr-compliance",
                         {
-                            label: "Move to Zulip Cloud",
+                            label: "Move to Level4 Chat Cloud",
                             link: "/move-to-zulip-cloud",
                         },
                         "support-zulip-project",
@@ -717,7 +717,7 @@ export default defineConfig({
                     ],
                 },
                 {
-                    label: "◀ Back to Zulip",
+                    label: "◀ Back to Level4 Chat",
                     link: "../",
                 },
             ],

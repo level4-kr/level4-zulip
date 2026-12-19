@@ -21,18 +21,18 @@ options for doing so:
   process with `zulip-run-bot`.  This consumes a bit of resources
   (since you need a persistent process running), but otherwise works
   great.
-* Using the Zulip Botserver, which is a simple Flask server for
-  running a bot in production, and connecting that to Zulip's outgoing
+* Using the Level4 Chat Botserver, which is a simple Flask server for
+  running a bot in production, and connecting that to Level4 Chat's outgoing
   webhooks feature.
 
-## Zulip Botserver
+## Level4 Chat Botserver
 
-The Zulip Botserver is for people who want to:
+The Level4 Chat Botserver is for people who want to:
 
 * Run bots in production.
 * Run multiple bots at once.
 
-The Zulip Botserver is a Python (Flask) server that implements Zulip's
+The Level4 Chat Botserver is a Python (Flask) server that implements Level4 Chat's
 outgoing webhooks API.  You can of course write your own servers using
 the outgoing webhooks API, but the Botserver is designed to make it
 easy for a novice Python programmer to write a new bot and deploy it
@@ -40,8 +40,8 @@ in production.
 
 ### How Botserver works
 
-Zulip Botserver starts a web server that listens to incoming messages
-from your main Zulip server. The sequence of events in a successful
+Level4 Chat Botserver starts a web server that listens to incoming messages
+from your main Level4 Chat server. The sequence of events in a successful
 Botserver interaction are:
 
 <Steps>
@@ -51,7 +51,7 @@ Botserver interaction are:
      @**My Bot User** hello world
      ```
 
-  1. The Zulip server sends a POST request to your Botserver endpoint URL:
+  1. The Level4 Chat server sends a POST request to your Botserver endpoint URL:
 
      ```
      {
@@ -64,7 +64,7 @@ Botserver interaction are:
      }
      ```
 
-     This URL is configured in the Zulip web-app in your Bot User's settings.
+     This URL is configured in the Level4 Chat web-app in your Bot User's settings.
 
   1. The Botserver searches for a bot to handle the message, and executes your
      bot's `handle_message` code.
@@ -72,7 +72,7 @@ Botserver interaction are:
 
 Your bot's code should work just like it does with `zulip-run-bot`.
 
-### Installing the Zulip Botserver
+### Installing the Level4 Chat Botserver
 
 Install the `zulip_botserver` package:
 
@@ -80,7 +80,7 @@ Install the `zulip_botserver` package:
 pip3 install zulip_botserver
 ```
 
-### Create an outgoing webhook bot in your Zulip organization
+### Create an outgoing webhook bot in your Level4 Chat organization
 
 <Steps>
   1. Navigate to the **Bots** tab of the **Personal settings** menu, and click
@@ -93,11 +93,11 @@ pip3 install zulip_botserver
      **Active bots** panel.
 </Steps>
 
-### Running a bot using the Zulip Botserver
+### Running a bot using the Level4 Chat Botserver
 
 <Steps>
   1. [Create your outgoing webhook bot](#create-an-outgoing-webhook-bot-in-your-zulip-organization)
-     in your Zulip organization.
+     in your Level4 Chat organization.
   1. [Download the `zuliprc` file](/help/manage-a-bot#download-zuliprc-configuration-file)
      for the bot created above.
   1. Run the Botserver, where `helloworld` is the name of the bot you
@@ -114,14 +114,14 @@ pip3 install zulip_botserver
 Everything is set up! Test your Botserver like you would
 test a normal bot.
 
-### Running multiple bots using the Zulip Botserver
+### Running multiple bots using the Level4 Chat Botserver
 
-The Zulip Botserver also supports running multiple bots from a single
+The Level4 Chat Botserver also supports running multiple bots from a single
 Botserver process.
 
 <Steps>
   1. [Create your outgoing webhook bots](#create-an-outgoing-webhook-bot-in-your-zulip-organization)
-     in your Zulip organization.
+     in your Level4 Chat organization.
 
   1. Download the `botserverrc` file from the **Bots** tab of the
      **Personal settings** menu, by clicking the **download**
@@ -146,7 +146,7 @@ Botserver process.
      To run an external bot, enter the path to the bot's python file instead,
      e.g., `[~/Documents/my_bot_script.py]`.
 
-  1. Run the Zulip Botserver by passing the `botserverrc` to it.
+  1. Run the Level4 Chat Botserver by passing the `botserverrc` to it.
 
      ```
      zulip-botserver --config-file <path-to-botserverrc> --hostname <address> --port <port>
@@ -160,14 +160,14 @@ Botserver process.
   use a config file.
 </ZulipNote>
 
-### Running Zulip Botserver with supervisord
+### Running Level4 Chat Botserver with supervisord
 
 [supervisord](https://supervisord.org/) is a popular tool for running
 services in production.  It helps ensure the service starts on boot,
 manages log files, restarts the service if it crashes, etc.  This
-section documents how to run the Zulip Botserver using *supervisord*.
+section documents how to run the Level4 Chat Botserver using *supervisord*.
 
-Running the Zulip Botserver with *supervisord* works almost like
+Running the Level4 Chat Botserver with *supervisord* works almost like
 running it manually.
 
 <FlattenedSteps>
@@ -232,12 +232,12 @@ Botserver with SSL using an `nginx` or `Apache` reverse proxy and
   bot](/help/outgoing-webhooks) and you've
   correctly configured the URL for your Botserver.
 
-* Your Botserver needs to be accessible from your Zulip server over
+* Your Botserver needs to be accessible from your Level4 Chat server over
   HTTP(S).  Make sure any firewall allows the connection.  We
   recommend using [zulip-run-bot](/help/running-bots) instead for
   development/testing on a laptop or other non-server system.
-  If your Zulip server is self-hosted, you can test by running `curl
-  http://zulipbotserver.example.com:5002` from your Zulip server;
+  If your Level4 Chat server is self-hosted, you can test by running `curl
+  http://zulipbotserver.example.com:5002` from your Level4 Chat server;
   the output should be:
 
   ```

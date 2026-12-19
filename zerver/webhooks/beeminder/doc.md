@@ -1,6 +1,6 @@
-# Zulip Beeminder integration
+# Level4 Chat Beeminder integration
 
-Get Beeminder notifications in Zulip whenever you're going
+Get Beeminder notifications in Level4 Chat whenever you're going
 to derail from your goal!
 
 {start_tabs}

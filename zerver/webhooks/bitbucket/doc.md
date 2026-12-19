@@ -1,12 +1,12 @@
-# Zulip Bitbucket integration
+# Level4 Chat Bitbucket integration
 
-Receive Bitbucket Cloud notifications in Zulip!
+Receive Bitbucket Cloud notifications in Level4 Chat!
 
-Zulip supports both Git and Mercurial notifications from Bitbucket.
+Level4 Chat supports both Git and Mercurial notifications from Bitbucket.
 
 !!! warn ""
 
-    For Bitbucket Data Center webhooks, see the [Zulip Bitbucket
+    For Bitbucket Data Center webhooks, see the [Level4 Chat Bitbucket
     Data Center](/integrations/bitbucketdatacenter) integration.
 
 {start_tabs}
@@ -18,7 +18,7 @@ Zulip supports both Git and Mercurial notifications from Bitbucket.
 1. On your repository's web page, go to **Settings**. Select
    **Webhooks**, and then click **Add webhook**.
 
-1. Set **Title** to a title of your choice, such as `Zulip`. Set **URL**
+1. Set **Title** to a title of your choice, such as `Level4 Chat`. Set **URL**
    to the URL generated above, and toggle the **Active** checkbox.
    Select the **Triggers** you'd like to be notified about, and click
    **Save**.
@@ -28,9 +28,9 @@ Zulip supports both Git and Mercurial notifications from Bitbucket.
 !!! tip ""
 
     If you configure a [custom profile field](/help/custom-profile-fields)
-    in your Zulip organization for Atlassian Cloud account IDs,
+    in your Level4 Chat organization for Atlassian Cloud account IDs,
     this integration will refer to Bitbucket users using
-    [Zulip silent mentions](/help/mention-a-user-or-group#silently-mention-a-user),
+    [Level4 Chat silent mentions](/help/mention-a-user-or-group#silently-mention-a-user),
     rather than their Bitbucket display name. See [how to find Atlassian
     account IDs][atlassian-account-id].
 
