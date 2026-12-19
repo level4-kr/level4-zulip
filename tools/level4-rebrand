@@ -32,9 +32,12 @@ BLUE = "#1D6FB8"
 
 # "Zulip" as a word of prose: not part of an identifier ("ZulipTestCase",
 # "zulip_version"), a path or URL ("/Zulip", "Zulip.app"), a mention or
-# hashtag, or a hyphenated file name ("Zulip-1.2.3.dmg").  ASCII only, so
+# hashtag, or a hyphenated name ("Zulip-1.2.3.dmg", "org.zulip.Zulip"); but
+# "Zulip-specific" and "non-Zulip" are prose.  ASCII only, so
 # that a Korean particle written right after it ("Zulip에") still counts.
-WORD = re.compile(r"(?<![A-Za-z0-9_/.@#:$\\-])Zulip(?![A-Za-z0-9_/]|-\w|\.\w)")
+WORD = re.compile(
+    r"(?:(?<=\bnon-)|(?<![A-Za-z0-9_/.@#:$\\-]))Zulip(?![A-Za-z0-9_/]|-(?![a-z]{3,}\b)|\.\w)"
+)
 
 # Lines kept as they are: credits and trademark notices of Kandra Labs.
 KEEP_LINE = re.compile(r"Kandra Labs|trademark", re.IGNORECASE)
