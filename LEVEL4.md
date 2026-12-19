@@ -51,3 +51,31 @@ docker compose build \
 3. The browser should then try to open `<app id>://login?...`.
 
 A step-by-step guide for server administrators (Korean) is in `SERVER-GUIDE.md`.
+
+## Level4 Chat: no Zulip name
+
+What Level4 distributes does not use the Zulip name. The branch
+`level4-chat-13.x` is this branch plus one generated commit made by
+`tools/level4-rebrand`, which calls the product "Level4 Chat"
+("Level4 채팅" in Korean) everywhere users see it and replaces the logos:
+
+- page and email templates, the web client, the help center, the API and
+  integration docs;
+- strings the server passes to gettext, and a few others it shows (the
+  sender name of emails, page titles);
+- every translation, msgid and msgstr alike, so translations keep matching;
+- the logos, the favicon and the email header.
+
+Code identifiers, URLs, settings, comments and Kandra Labs' credits are
+left alone. The script needs Pillow.
+
+To update after rebasing this branch onto a new release:
+
+```sh
+git checkout -B level4-chat-13.x level4-13.x
+tools/level4-rebrand
+git commit -a -m "Level4 Chat: rename the product (tools/level4-rebrand)"
+git push -f origin level4-chat-13.x
+```
+
+Build Level4 Chat servers from `level4-chat-13.x`.

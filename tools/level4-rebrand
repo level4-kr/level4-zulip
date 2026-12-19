@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""Rename the product from "Zulip" to "Level4 Chat" everywhere users see it.
+
+Level4 does not use the Zulip name in what it distributes.  This script
+rewrites the user-visible text (page and email templates, web client
+strings, the help center, API and integration docs, gettext strings in the
+server, and every translation) and replaces the logos.  It leaves code
+identifiers, URLs, settings names and comments about the code alone.
+
+It is idempotent.  Run it on a checkout of level4-13.x and commit the
+result on top, as one generated commit (see LEVEL4.md):
+
+    tools/level4-rebrand            # rewrite the tree
+    tools/level4-rebrand --check    # report what is left, change nothing
+
+Needs Pillow for the PNG logos.
+"""
+
+import argparse
+import io
+import json
+import re
+import sys
+import tokenize
+from collections.abc import Callable, Iterator
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+NAME = {"en": "Level4 Chat", "ko": "Level4 채팅"}
+BLUE = "#1D6FB8"
+
+# "Zulip" as a word of prose: not part of an identifier ("ZulipTestCase",
+# "zulip_version"), a path or URL ("/Zulip", "Zulip.app"), a mention or
+# hashtag, or a hyphenated file name ("Zulip-1.2.3.dmg").  ASCII only, so
+# that a Korean particle written right after it ("Zulip에") still counts.
+WORD = re.compile(r"(?<![A-Za-z0-9_/.@#:$\\-])Zulip(?![A-Za-z0-9_/]|-\w|\.\w)")
+
+# Lines kept as they are: credits and trademark notices of Kandra Labs.
+KEEP_LINE = re.compile(r"Kandra Labs|trademark", re.IGNORECASE)
+
+
+def rename(text: str, lang: str = "en") -> str:
+    name = NAME.get(lang, NAME["en"])
+    out = []
+    for line in text.splitlines(keepends=True):
+        out.append(line if KEEP_LINE.search(line) else WORD.sub(name, line))
+    return "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Which files, and how
+
+
+def files(*patterns: str, exclude: tuple[str, ...] = ()) -> Iterator[Path]:
+    seen: set[Path] = set()
+    for pattern in patterns:
+        for path in sorted(ROOT.glob(pattern)):
+            rel = path.relative_to(ROOT).as_posix()
+            if path in seen or not path.is_file():
+                continue
+            if any(part in rel for part in exclude):
+                continue
+            seen.add(path)
+            yield path
+
+
+TESTS = ("/tests/", "/test_", "e2e-tests", "/fixtures/", "node_modules")
+
+# Plain text that users read as it is: every "Zulip" word is prose.
+PROSE = [
+    *files(
+        "templates/zerver/**/*.html",
+        "templates/zerver/**/*.txt",
+        "templates/zerver/**/*.md",
+        "templates/analytics/**/*.html",
+        "web/templates/**/*.hbs",
+        "web/html/*.html",
+        "api_docs/**/*.md",
+        "zerver/webhooks/*/doc.md",
+        "starlight_help/src/**/*.md",
+        "starlight_help/src/**/*.mdx",
+        "starlight_help/src/**/*.astro",
+        "starlight_help/astro.config.mjs",
+        exclude=TESTS,
+    )
+]
+
+# Web client source: strings are shown, comments do no harm.
+SCRIPT = [*files("web/src/**/*.ts", "web/src/**/*.js", exclude=TESTS)]
+
+# Python: only strings passed to gettext, plus the few below.
+PYTHON = [
+    *files(
+        "zerver/**/*.py",
+        "zproject/**/*.py",
+        "analytics/**/*.py",
+        "confirmation/**/*.py",
+        exclude=(*TESTS, "/migrations/", "zproject/dev_settings.py"),
+    )
+]
+GETTEXT = {"_", "gettext", "gettext_lazy", "ngettext", "pgettext", "npgettext", "gettext_noop"}
+
+# Python strings outside gettext that reach users: (file, exact old text).
+PYTHON_LITERALS = [
+    ("zerver/lib/send_email.py", 'from_name = "Zulip"'),
+    ("zerver/lib/email_notifications.py", 'reply_to_name = "Zulip"'),
+    ("zerver/views/documentation.py", '"Zulip terms and policies"'),
+    ("zerver/views/documentation.py", '"Zulip API documentation"'),
+    ("zerver/views/documentation.py", '"Zulip comes with over a hundred native integrations out of the box, "'),
+    ("zerver/views/documentation.py", '"Connect the apps you use every day to Zulip."'),
+    ("zerver/views/documentation.py", '| Zulip integrations"'),
+    ("zerver/views/documentation.py", '"Zulip integrations"'),
+    ("zerver/models/realms.py", '"Default to Zulip"'),
+]
+
+
+def gettext_strings(source: str) -> list[tuple[tuple[int, int], tuple[int, int]]]:
+    """Spans of the string tokens passed to a gettext function."""
+    spans = []
+    tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
+    depth_stack: list[bool] = []  # one entry per open paren: is it a gettext call?
+    prev: list[tokenize.TokenInfo] = []
+    for tok in tokens:
+        if tok.type == tokenize.OP and tok.string in "([{":
+            is_call = (
+                tok.string == "("
+                and len(prev) >= 1
+                and prev[-1].type == tokenize.NAME
+                and prev[-1].string in GETTEXT
+                and not (len(prev) >= 2 and prev[-2].string == "def")
+            )
+            depth_stack.append(is_call)
+        elif tok.type == tokenize.OP and tok.string in ")]}":
+            if depth_stack:
+                depth_stack.pop()
+        elif tok.type == tokenize.STRING and depth_stack and depth_stack[-1]:
+            spans.append((tok.start, tok.end))
+        if tok.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT):
+            prev.append(tok)
+    return spans
+
+
+def rename_python(source: str) -> str:
+    spans = gettext_strings(source)
+    if not spans:
+        return source
+    lines = source.splitlines(keepends=True)
+    offsets = [0]
+    for line in lines:
+        offsets.append(offsets[-1] + len(line))
+
+    def pos(rc: tuple[int, int]) -> int:
+        return offsets[rc[0] - 1] + rc[1]
+
+    out, last = [], 0
+    for start, end in spans:
+        a, b = pos(start), pos(end)
+        out.append(source[last:a])
+        out.append(rename(source[a:b]))
+        last = b
+    out.append(source[last:])
+    return "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Translations: msgid and msgstr alike, so lookups keep matching.
+
+PO_LINE = re.compile(r'^(msgid|msgid_plural|msgstr(?:\[\d+\])?|msgctxt)?(\s*)"(.*)"(\s*)$')
+PO_ESCAPES = {"\\\\": "\\", '\\"': '"', "\\n": "\n", "\\t": "\t"}
+
+
+def po_unescape(s: str) -> str:
+    return re.sub(r'\\[\\"nt]', lambda m: PO_ESCAPES[m.group(0)], s)
+
+
+def po_escape(s: str) -> str:
+    return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t")
+
+
+def rename_po(text: str, lang: str) -> str:
+    out = []
+    field = None
+    for line in text.splitlines(keepends=True):
+        body = line.rstrip("\n")
+        m = PO_LINE.match(body)
+        if m is None:
+            out.append(line)
+            continue
+        if m.group(1):
+            field = m.group(1)
+        if field == "msgctxt":
+            out.append(line)
+            continue
+        target = lang if field and field.startswith("msgstr") else "en"
+        value = po_unescape(m.group(3))
+        renamed = rename(value, target)
+        if renamed == value:
+            out.append(line)
+        else:
+            prefix = m.group(1) or ""
+            out.append(f'{prefix}{m.group(2)}"{po_escape(renamed)}"{m.group(4)}' + line[len(body):])
+    return "".join(out)
+
+
+JSON_LINE = re.compile(r'^(\s*)("(?:[^"\\]|\\.)*")(\s*:\s*)("(?:[^"\\]|\\.)*")(,?\s*)$')
+
+
+def rename_json(text: str, lang: str) -> str:
+    """Rename keys (English) and values (the language), keeping the layout."""
+    out = []
+    for line in text.splitlines(keepends=True):
+        m = JSON_LINE.match(line.rstrip("\n"))
+        if m is None:
+            out.append(line)
+            continue
+        key, value = json.loads(m.group(2)), json.loads(m.group(4))
+        new_key, new_value = rename(key), rename(value, lang)
+        if (new_key, new_value) == (key, value):
+            out.append(line)
+            continue
+        dump = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
+        out.append(
+            f"{m.group(1)}{dump(new_key)}{m.group(3)}{dump(new_value)}{m.group(5)}"
+            + ("\n" if line.endswith("\n") else "")
+        )
+    return "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Logos
+
+MARK_BARS = [(19, 37, 6, 0.45), (25.5, 33, 10, 0.65), (32, 29, 14, 0.85), (38.5, 25, 18, 1.0)]
+HEX = [(32, 6), (54.5, 19), (54.5, 45), (32, 58), (9.5, 45), (9.5, 19)]
+
+
+def mark_svg_group(color: str, transform: str = "") -> str:
+    """The Level4 mark in a 64-unit box: a hexagon and four rising bars."""
+    points = " ".join(f"{x},{y}" for x, y in HEX)
+    bars = "".join(
+        f'<rect x="{x}" y="{y}" width="5" height="{h}" rx="1.2" opacity="{a}"/>'
+        for x, y, h, a in MARK_BARS
+    )
+    t = f' transform="{transform}"' if transform else ""
+    return (
+        f'<g{t}><polygon points="{points}" fill="none" stroke="{color}" stroke-width="3.2" '
+        f'stroke-linejoin="round"/><g fill="{color}">{bars}</g></g>'
+    )
+
+
+def svg(view: str, body: str, extra: str = "") -> str:
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}"{extra}>{body}</svg>\n'
+
+
+def tile_svg(shape: str) -> str:
+    """The mark on a white tile, as the app's launcher icon."""
+    if shape == "circle":
+        bg = '<circle cx="32" cy="32" r="32" fill="#fff"/>'
+    else:
+        bg = '<rect width="64" height="64" fill="#fff"/>'
+    return svg("0 0 64 64", bg + mark_svg_group(BLUE, "translate(7.04 7.04) scale(.78)"))
+
+
+def bimi_svg() -> str:
+    body = (
+        f"<title>{NAME['en']}</title>"
+        '<rect width="64" height="64" fill="#fff"/>'
+        + mark_svg_group(BLUE, "translate(7.04 7.04) scale(.78)")
+    )
+    return svg("0 0 64 64", body, ' version="1.2" baseProfile="tiny-ps"')
+
+
+def wordmark_svg(color: str = BLUE) -> str:
+    body = (
+        mark_svg_group(color, "translate(0 2) scale(.5)")
+        + f'<text x="40" y="26" font-family="\'Source Sans 3\', \'Segoe UI\', Helvetica, Arial, sans-serif" '
+        f'font-size="24" font-weight="600" fill="{color}">{NAME["en"]}</text>'
+    )
+    return svg("0 0 176 36", body)
+
+
+def favicon_hbs(current: str) -> str:
+    """Swap the logo in the unread-count favicon template, keep the rest."""
+    start = current.index("    <linearGradient")
+    end = current.index("    <text")
+    logo = "    " + mark_svg_group(BLUE, "scale(.25)") + "\n"
+    return current[:start] + logo + current[end:]
+
+
+def png_mark(size: int, scale: float, bg: tuple[int, int, int, int], color=(0x1D, 0x6F, 0xB8)):
+    from PIL import Image, ImageDraw
+
+    s = 4
+    w = size * s
+    im = Image.new("RGBA", (w, w), bg)
+    d = ImageDraw.Draw(im)
+    box = w * scale
+    off = (w - box) / 2
+    u = box / 64
+
+    def p(x: float, y: float) -> tuple[float, float]:
+        return (off + x * u, off + y * u)
+
+    pts = [p(x, y) for x, y in HEX]
+    d.line([*pts, pts[0], pts[1]], fill=(*color, 255), width=int(3.2 * u), joint="curve")
+    for x, y, h, a in MARK_BARS:
+        c = tuple(int(255 + (v - 255) * a) for v in color) if bg[3] else color
+        alpha = 255 if bg[3] else int(255 * a)
+        d.rounded_rectangle([p(x, y), p(x + 5, y + h)], radius=1.2 * u, fill=(*c, alpha))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def email_logo(path: Path) -> bytes:
+    """The email header: the mark in a blue circle where the old logo was."""
+    from PIL import Image, ImageDraw
+
+    im = Image.open(path).convert("RGBA")
+    # The old logo is a circle of radius 42 centred at (399.5, 72.5).
+    s = 4
+    big = im.resize((im.width * s, im.height * s), Image.NEAREST)
+    d = ImageDraw.Draw(big)
+    cx, cy, r = 399.5 * s, 72.5 * s, 42 * s
+    # Clear it: above the white band transparent, below it white.
+    d.rectangle([cx - r - 8, cy - r - 8, cx + r + 8, 73 * s - 1], fill=(0, 0, 0, 0))
+    d.rectangle([cx - r - 8, 73 * s, cx + r + 8, cy + r + 8], fill=(255, 255, 255, 255))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(0x1D, 0x6F, 0xB8, 255))
+    big = big.resize(im.size, Image.LANCZOS)
+    mark = png_mark(84, 0.74, (0, 0, 0, 0), color=(255, 255, 255))
+    big.alpha_composite(mark, (int(399.5 - 42), int(72.5 - 42)))
+    return png_bytes(big)
+
+
+def png_bytes(im) -> bytes:
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return buf.getvalue()
+
+
+def logos() -> dict[str, str | bytes]:
+    white = (255, 255, 255, 255)
+    clear = (0, 0, 0, 0)
+    out: dict[str, str | bytes] = {
+        "static/images/logo/zulip-icon-square.svg": tile_svg("square"),
+        "static/images/logo/zulip-icon-circle.svg": tile_svg("circle"),
+        "static/images/logo/zulip-icon-bimi.svg": bimi_svg(),
+        "static/images/logo/zulip-org-logo.svg": wordmark_svg(),
+        "static/images/favicon.svg": svg("0 0 64 64", mark_svg_group(BLUE)),
+        "web/images/logo/white-zulip-logo-without-text.svg": svg("0 0 64 64", mark_svg_group("#fff")),
+        "web/images/zulip-logo.svg": wordmark_svg(),
+        "web/images/emails/logo.svg": svg("0 0 64 64", mark_svg_group(BLUE)),
+        "web/templates/favicon.svg.hbs": favicon_hbs((ROOT / "web/templates/favicon.svg.hbs").read_text()),
+    }
+    try:
+        out.update(
+            {
+                "static/images/logo/zulip-icon-128x128.png": png_bytes(png_mark(128, 0.78, white)),
+                "static/images/logo/zulip-icon-512x512.png": png_bytes(png_mark(512, 0.78, white)),
+                "static/images/logo/apple-touch-icon-precomposed.png": png_bytes(png_mark(180, 0.78, white)),
+                "static/images/favicon.png": png_bytes(png_mark(64, 0.95, clear)),
+                "static/images/emails/email_logo.png": email_logo(ROOT / "static/images/emails/email_logo.png"),
+            }
+        )
+    except ImportError:
+        sys.exit("Pillow is needed for the PNG logos: pip install pillow")
+    return out
+
+
+# ---------------------------------------------------------------------------
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="report remaining hits, change nothing")
+    args = parser.parse_args()
+
+    changes: dict[Path, str | bytes] = {}
+
+    def text(path: Path, fn: Callable[[str], str]) -> None:
+        old = path.read_text(encoding="utf-8")
+        new = fn(old)
+        if new != old:
+            changes[path] = new
+
+    for path in PROSE + SCRIPT:
+        text(path, rename)
+    for path in PYTHON:
+        text(path, rename_python)
+    for rel, old in PYTHON_LITERALS:
+        path = ROOT / rel
+        current = changes.get(path) or path.read_text(encoding="utf-8")
+        assert isinstance(current, str)
+        if old in current:
+            changes[path] = current.replace(old, rename(old))
+        elif rename(old) not in current:
+            sys.exit(f"{rel}: {old!r} not found; update PYTHON_LITERALS")
+    for po in sorted(ROOT.glob("locale/*/LC_MESSAGES/django.po")):
+        lang = po.parent.parent.name
+        text(po, lambda t, lang=lang: rename_po(t, lang))
+    for js in sorted(ROOT.glob("locale/*/translations.json")):
+        lang = js.parent.name
+        text(js, lambda t, lang=lang: rename_json(t, lang))
+
+    if not args.check:
+        for rel, content in logos().items():
+            path = ROOT / rel
+            old = path.read_bytes() if path.exists() else b""
+            new = content.encode() if isinstance(content, str) else content
+            if new != old:
+                changes[path] = content
+
+    for path, content in sorted(changes.items()):
+        rel = path.relative_to(ROOT)
+        if args.check:
+            print(rel)
+            continue
+        if isinstance(content, str):
+            path.write_text(content, encoding="utf-8")
+        else:
+            path.write_bytes(content)
+    verb = "would change" if args.check else "changed"
+    print(f"{verb} {len(changes)} files", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
