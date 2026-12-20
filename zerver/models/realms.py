@@ -1,5 +1,3 @@
-import random
-from collections import Counter
 from email.headerregistry import Address
 from enum import Enum, IntEnum
 from types import UnionType
@@ -25,35 +23,6 @@ from zerver.lib.utils import generate_api_key
 from zerver.models.constants import MAX_LANGUAGE_ID_LENGTH
 from zerver.models.groups import SystemGroups
 from zerver.models.users import UserProfile
-
-# Level4 Chat: the colours an organization starts with, clear ones that white
-# text reads on. The apps paint their navigation in the organization's colour,
-# so that organizations are easy to tell apart.
-LEVEL4_COLORS = [
-    "#2563eb",  # blue
-    "#4f46e5",  # indigo
-    "#7c3aed",  # violet
-    "#db2777",  # pink
-    "#dc2626",  # red
-    "#ea580c",  # orange
-    "#b45309",  # amber
-    "#15803d",  # green
-    "#0f766e",  # teal
-    "#0284c7",  # sky
-]
-
-
-def random_level4_color() -> str:
-    return random.choice(LEVEL4_COLORS)
-
-
-def level4_color_for_new_realm(used: list[str] | None = None) -> str:
-    """One of the colours fewest organizations have, so that new ones differ."""
-    if used is None:
-        used = list(Realm.objects.values_list("level4_color", flat=True))
-    counts = Counter(used)
-    fewest = min(counts[color] for color in LEVEL4_COLORS)
-    return random.choice([color for color in LEVEL4_COLORS if counts[color] == fewest])
 
 if TYPE_CHECKING:
     # We use BaseBackend only for typing. Importing it otherwise causes circular dependency.
@@ -792,10 +761,6 @@ class Realm(models.Model):
         default=AVATAR_FROM_JDENTICON, choices=AVATAR_SOURCES, max_length=1
     )
 
-    # Level4 Chat: the organization's colour (#rrggbb), which administrators
-    # choose; see LEVEL4_COLORS.
-    level4_color = models.CharField(max_length=7, default=random_level4_color)
-
     # Define the types of the various automatically managed properties
     property_types: dict[str, type | UnionType] = dict(
         allow_message_editing=bool,
@@ -819,7 +784,6 @@ class Realm(models.Model):
         inline_url_embed_preview=bool,
         invite_required=bool,
         jitsi_server_url=str | None,
-        level4_color=str,
         message_content_allowed_in_email_notifications=bool,
         message_content_edit_limit_seconds=int | None,
         message_content_delete_limit_seconds=int | None,

@@ -1282,9 +1282,6 @@ def api_get_server_settings(request: HttpRequest) -> HttpResponse:
     realm = get_realm_from_request(request)
     if realm is not None:
         result["level4_mobile_url_scheme"] = mobile_url_scheme(realm)
-        # Level4: the organization's colour, for an app to show beside its
-        # name before logging in.
-        result["level4_realm_color"] = realm.level4_color
     return json_success(request, data=result)
 
 
