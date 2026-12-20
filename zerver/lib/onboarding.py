@@ -216,8 +216,7 @@ def select_welcome_bot_response(human_response_lower: str) -> str:
     # message from the user to Welcome Bot, select the appropriate reply.
     if human_response_lower in ["app", "apps"]:
         return _("""
-You can [download](/apps/) the [mobile and desktop apps](/apps/).
-Level4 Chat also works great in a browser.
+Download the [Level4 Chat app](https://chat.level4.kr/).
 """)
     elif human_response_lower == "profile":
         return _("""

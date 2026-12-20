@@ -1,6 +1,7 @@
 # Level4 patches to Zulip Server
 
-This branch (`level4-13.x`) is Zulip Server 13.5 plus the changes below.
+This branch (`level4-chat-13.x`), the only one in this repository, is
+Zulip Server 13.5 plus the changes below: the Level4 Chat server.
 Rebase it onto each new upstream release before upgrading a server.
 
 ## Mobile login back to an organization's own app
@@ -50,7 +51,7 @@ docker-zulip builds Zulip from a Git URL and ref:
 ```sh
 docker compose build \
   --build-arg ZULIP_GIT_URL=https://github.com/level4-kr/level4-zulip.git \
-  --build-arg ZULIP_GIT_REF=level4-13.x \
+  --build-arg ZULIP_GIT_REF=level4-chat-13.x \
   zulip
 ```
 
@@ -66,10 +67,9 @@ A step-by-step guide for server administrators (Korean) is in `SERVER-GUIDE.md`.
 
 ## Level4 Chat: no Zulip name
 
-What Level4 distributes does not use the Zulip name. The branch
-`level4-chat-13.x` is this branch plus one generated commit made by
-`tools/level4-rebrand`, which calls the product "Level4 Chat"
-("Level4 채팅" in Korean) everywhere users see it and replaces the logos:
+What Level4 distributes does not use the Zulip name. One generated commit
+made by `tools/level4-rebrand` calls the product "Level4 Chat" everywhere
+users see it and replaces the logos:
 
 - page and email templates, the web client, the help center, the API and
   integration docs;
@@ -81,13 +81,15 @@ What Level4 distributes does not use the Zulip name. The branch
 Code identifiers, URLs, settings, comments and Kandra Labs' credits are
 left alone. The script needs Pillow.
 
-To update after rebasing this branch onto a new release:
+After rebasing onto a new release, run `tools/level4-rebrand` again and
+commit what it changes.
 
-```sh
-git checkout -B level4-chat-13.x level4-13.x
-tools/level4-rebrand
-git commit -a -m "Level4 Chat: rename the product (tools/level4-rebrand)"
-git push -f origin level4-chat-13.x
-```
+## Level4 Chat: the app, not the web
 
-Build Level4 Chat servers from `level4-chat-13.x`.
+Level4 Chat is used from its own app, offered at https://chat.level4.kr/.
+
+- The links to Zulip's apps (`/apps/`, the apps page in templates and the
+  web client, Welcome Bot's "apps" answer) go to https://chat.level4.kr/.
+- `do_create_user` sends neither the account-registered email nor the
+  onboarding emails: they point people at the web app and Zulip's apps.
+  Level4 sends its own welcome when it makes a chat (the provisioning agent).

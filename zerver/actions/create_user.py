@@ -30,7 +30,6 @@ from zerver.actions.users import (
 from zerver.lib.avatar import generate_and_upload_jdenticon_avatar
 from zerver.lib.create_user import create_user
 from zerver.lib.default_streams import get_slim_realm_default_streams
-from zerver.lib.email_notifications import enqueue_welcome_emails, send_account_registered_email
 from zerver.lib.event_types import (
     Bot,
     PersonIsActive,
@@ -354,12 +353,9 @@ def process_new_human_user(
     # Clear any scheduled invitation emails to prevent them
     # from being sent after the user is created.
     clear_scheduled_invitation_emails(user_profile.delivery_email)
-    if realm.send_welcome_emails:
-        enqueue_welcome_emails(user_profile, realm_creation)
-
-    # Schedule an initial email with the user's
-    # new account details and log-in information.
-    send_account_registered_email(user_profile, realm_creation)
+    # Level4 Chat: no account-registered or onboarding emails.  They tell
+    # people to use the web app and Zulip's apps; Level4 Chat is used from
+    # its own app, and Level4 sends its own welcome when it makes a chat.
 
     # We have an import loop here; it's intentional, because we want
     # to keep all the onboarding code in zerver/lib/onboarding.py.

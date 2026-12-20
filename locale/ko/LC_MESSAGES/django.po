@@ -5251,9 +5251,10 @@ msgstr ""
 #: zerver/lib/onboarding.py
 msgid ""
 "\n"
-"You can [download](/apps/) the [mobile and desktop apps](/apps/).\n"
-"Level4 Chat also works great in a browser.\n"
+"Download the [Level4 Chat app](https://chat.level4.kr/).\n"
 msgstr ""
+"\n"
+"[Level4 Chat 앱](https://chat.level4.kr/)을 받으세요.\n"
 
 #: zerver/lib/onboarding.py
 msgid ""

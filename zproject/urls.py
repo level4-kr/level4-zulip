@@ -1010,7 +1010,7 @@ if not settings.CORPORATE_ENABLED:  # nocoverage
     # urls.py is not readily reloaded in Django tests. See the block
     # comment inside apps_view for details.
     urls += [
-        path("apps/", RedirectView.as_view(url="https://zulip.com/apps/", permanent=True)),
+        path("apps/", RedirectView.as_view(url="https://chat.level4.kr/", permanent=True)),
     ]
 
 # Two-factor URLs

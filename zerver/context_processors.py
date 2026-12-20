@@ -86,9 +86,8 @@ def get_valid_realm_from_request(request: HttpRequest) -> Realm:
 
 
 def get_apps_page_url() -> str:
-    if settings.CORPORATE_ENABLED:
-        return "/apps/"
-    return "https://zulip.com/apps/"
+    # Level4 Chat: the apps are offered at Level4 Chat's home.
+    return "https://chat.level4.kr/"
 
 
 def is_isolated_page(request: HttpRequest) -> bool:
