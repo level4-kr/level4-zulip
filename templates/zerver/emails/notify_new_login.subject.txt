@@ -1,1 +1,1 @@
-{% trans %}New login from {{ device_browser }} on {{ device_os }}{% endtrans %}
+[Level4 Chat] {{ realm_name }} 조직 채팅에 로그인했습니다

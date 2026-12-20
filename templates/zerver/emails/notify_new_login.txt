@@ -1,22 +1,23 @@
-{{ _("We noticed a recent login for the following Level4 Chat account.") }}
+{{ user_name }}님, 안녕하세요.
 
-{% trans organization_url=realm_url %}Organization: {{ organization_url }}{% endtrans %}
+Level4 Chat의 {{ realm_name }} 조직 채팅에 로그인한 기록이 있어 알려 드립니다.
 
-{% trans %}Email: {{ user_email }}{% endtrans %}
+조직 채팅  {{ realm_name }}
+계정  {{ user_email }}
+시간  {{ login_time }}
+기기  {{ device_os }}, {{ device_browser }}
+IP 주소  {{ device_ip }}
 
-{% trans %}Time: {{ login_time }}{% endtrans %}
+본인이 로그인했다면 따로 하실 일은 없습니다.
+본인이 로그인하지 않았다면 Level4 계정의 비밀번호를 바로 바꾸십시오.
+https://sso.level4.kr/my
 
-{% trans %}Device: {{ device_browser }} on {{ device_os }}.{% endtrans %}
+---
 
-{% trans %}IP address: {{ device_ip }}{% endtrans %}
+Someone signed in to the {{ realm_name }} organization chat on Level4 Chat with your account.
+If it was you, there is nothing to do. If not, change your Level4 account password now at https://sso.level4.kr/my
 
+Level4 Chat
 
-{{ _("If this was you, great! There's nothing else you need to do.") }}
-
-{% trans reset_link=realm_url + "/accounts/password/reset/" %}
-If you do not recognize this login, or think your account may have been compromised, please reset your password at {{ reset_link }} or contact us immediately at {{ support_email }}.
-{%- endtrans %}
-
-
-{{ _("Thanks,") }}
-{{ _("Level4 Chat Security") }}
+로그인 알림 받지 않기 / Stop login notices
+{{ unsubscribe_link }}

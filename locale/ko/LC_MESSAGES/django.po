@@ -3760,7 +3760,7 @@ msgstr ""
 
 #: zerver/actions/create_realm.py
 msgid "For team-wide conversations"
-msgstr ""
+msgstr "조직 전체가 함께 나누는 대화"
 
 #: zerver/actions/create_user.py
 msgid "signups"
@@ -7746,3 +7746,6 @@ msgstr ""
 
 #~ msgid "Shorter is better than longer."
 #~ msgstr "긴 것보다 짧은게 좋다."
+
+msgid "Papers to share and talk about"
+msgstr "논문을 공유하고 이야기하는 곳"

@@ -338,37 +338,31 @@ def do_create_realm(
 
         maybe_enqueue_audit_log_upload(realm)
 
-    # Create channels once Realm object has been saved
+    # Create channels once Realm object has been saved.  Level4 Chat: a lab's
+    # chat starts with two channels, general and papers, under those names in
+    # every language.
     with override_language(realm.default_language):
-        zulip_discussion_channel = ensure_stream(
-            realm,
-            str(Realm.ZULIP_DISCUSSION_CHANNEL_NAME),
-            stream_description=_("Questions and discussion about using Level4 Chat."),
-            acting_user=None,
-        )
-        zulip_sandbox_channel = ensure_stream(
-            realm,
-            str(Realm.ZULIP_SANDBOX_CHANNEL_NAME),
-            stream_description=_("Experiment with Level4 Chat here. :test_tube:"),
-            acting_user=None,
-        )
         new_stream_announcements_stream = ensure_stream(
             realm,
-            str(Realm.DEFAULT_NOTIFICATION_STREAM_NAME),
+            "general",
             stream_description=_("For team-wide conversations"),
             acting_user=None,
         )
+        papers_channel = ensure_stream(
+            realm,
+            "papers",
+            stream_description=_("Papers to share and talk about"),
+            acting_user=None,
+        )
 
-    # By default, 'New stream' & 'Zulip update' announcements are sent to the same stream.
+    # New channels are announced in general; Zulip's update announcements are
+    # not sent at all.
     realm.new_stream_announcements_stream = new_stream_announcements_stream
-    realm.zulip_update_announcements_stream = new_stream_announcements_stream
+    realm.zulip_update_announcements_stream = None
 
-    # With the current initial streams situation, the public channels are
-    # 'zulip_discussion_channel', 'zulip_sandbox_channel', 'new_stream_announcements_stream'.
     public_channels = [
-        DefaultStream(stream=zulip_discussion_channel, realm=realm),
-        DefaultStream(stream=zulip_sandbox_channel, realm=realm),
         DefaultStream(stream=new_stream_announcements_stream, realm=realm),
+        DefaultStream(stream=papers_channel, realm=realm),
     ]
     DefaultStream.objects.bulk_create(public_channels)
 

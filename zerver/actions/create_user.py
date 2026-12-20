@@ -5,7 +5,6 @@ from typing import Any
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
-from django.db.models import F
 from django.utils.timezone import now as timezone_now
 from django.utils.translation import gettext as _
 from django.utils.translation import override as override_language
@@ -356,26 +355,7 @@ def process_new_human_user(
     # Level4 Chat: no account-registered or onboarding emails.  They tell
     # people to use the web app and Zulip's apps; Level4 Chat is used from
     # its own app, and Level4 sends its own welcome when it makes a chat.
-
-    # We have an import loop here; it's intentional, because we want
-    # to keep all the onboarding code in zerver/lib/onboarding.py.
-    from zerver.lib.onboarding import send_initial_direct_messages_to_user
-
-    welcome_message_custom_text = realm.welcome_message_custom_text
-    if prereg_user is not None and prereg_user.welcome_message_custom_text is not None:
-        welcome_message_custom_text = prereg_user.welcome_message_custom_text
-    initial_direct_message_ids = send_initial_direct_messages_to_user(
-        user_profile,
-        realm_creation=realm_creation,
-        welcome_message_custom_text=welcome_message_custom_text,
-    )
-    message_id_list = [initial_direct_message_ids.welcome_bot_intro_message_id]
-    if initial_direct_message_ids.welcome_bot_custom_message_id is not None:
-        message_id_list.append(initial_direct_message_ids.welcome_bot_custom_message_id)
-
-    UserMessage.objects.filter(user_profile=user_profile, message_id__in=message_id_list).update(
-        flags=F("flags").bitor(UserMessage.flags.starred)
-    )
+    # Nor Welcome Bot's direct messages: a new account starts with none.
 
     # The 'visibility_policy_banner' is only displayed to existing users.
     # Mark it as read for a new user.
@@ -650,11 +630,7 @@ def do_create_user(
         prereg_realm.created_user = user_profile
         prereg_realm.save(update_fields=["created_user"])
 
-    if realm_creation:
-        from zerver.lib.onboarding import send_initial_realm_messages
-
-        with override_language(realm.default_language):
-            send_initial_realm_messages(realm)
+    # Level4 Chat: a new organization starts with no messages in its channels.
 
     if bot_type is None:
         process_new_human_user(

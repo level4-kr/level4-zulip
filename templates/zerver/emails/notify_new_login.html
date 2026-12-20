@@ -1,45 +1,25 @@
-{% extends "zerver/emails/email_base_default.html" %}
-
-{% block preheader %}
-    {% trans organization_url=realm_url %}Organization: {{ organization_url }} Time: {{ login_time }} Email: {{ user_email }}{% endtrans %}
-{% endblock %}
-
-{% block illustration %}
-<img src="{{ email_images_base_url }}/email_logo.png" alt=""/>
-{% endblock %}
-
-{% block content %}
-<p>{{ _("We noticed a recent login for the following Level4 Chat account.") }}</p>
-<ul>
-    <li>
-        {% trans organization_link=macros.link_tag(realm_url) %}Organization: {{ organization_link }}{% endtrans %}
-    </li>
-    <li>
-        {% trans user_email=macros.email_tag(user_email) %}Email: {{ user_email }}{% endtrans %}
-    </li>
-    <li>
-        {% trans %}Time: {{ login_time }}{% endtrans %}
-    </li>
-    <li>
-        {% trans %}Device: {{ device_browser }} on {{ device_os }}.{% endtrans %}
-    </li>
-    <li>
-        {% trans %}IP address: {{ device_ip }}{% endtrans %}
-    </li>
-</ul>
-
-<p>{{ _("If this was you, great! There's nothing else you need to do.") }}</p>
-
-<p>
-    {% trans support_email=macros.email_tag(support_email), reset_link=realm_url + "/accounts/password/reset/" %}If you do not recognize this login, or think your account may have been compromised, please <a href="{{ reset_link }}">reset your password</a> or contact us immediately at {{ support_email }}.{% endtrans %}
-</p>
-
-<p>
-    {{ _("Thanks,") }}<br />
-    {{ _("Level4 Chat Security") }}
-</p>
-{% endblock %}
-
-{% block manage_preferences %}
-<p><a href="{{ realm_url }}/#settings/notifications">{{ _("Manage email preferences") }}</a> | <a href="{{ unsubscribe_link }}">{{ _("Unsubscribe from login notifications") }}</a></p>
-{% endblock %}
+{#- Level4 Chat's own login notice: standalone, in the same look as its welcome to a new organization chat. -#}
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
+<body style="margin:0;padding:24px 16px;background:#ffffff">
+<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1f2937;max-width:520px">
+<p style="font-weight:700;font-size:17px;margin:0 0 16px">Level4 Chat</p>
+<p>{{ user_name }}님, 안녕하세요.</p>
+<p>Level4 Chat의 <b>{{ realm_name }}</b> 조직 채팅에 로그인한 기록이 있어 알려 드립니다.</p>
+<table style="border-collapse:collapse;font-size:14px;margin:12px 0">
+<tr><td style="color:#6b7280;padding:4px 16px 4px 0;white-space:nowrap">조직 채팅</td><td style="padding:4px 0">{{ realm_name }}</td></tr>
+<tr><td style="color:#6b7280;padding:4px 16px 4px 0;white-space:nowrap">계정</td><td style="padding:4px 0">{{ user_email }}</td></tr>
+<tr><td style="color:#6b7280;padding:4px 16px 4px 0;white-space:nowrap">시간</td><td style="padding:4px 0">{{ login_time }}</td></tr>
+<tr><td style="color:#6b7280;padding:4px 16px 4px 0;white-space:nowrap">기기</td><td style="padding:4px 0">{{ device_os }}, {{ device_browser }}</td></tr>
+<tr><td style="color:#6b7280;padding:4px 16px 4px 0;white-space:nowrap">IP 주소</td><td style="padding:4px 0">{{ device_ip }}</td></tr>
+</table>
+<p>본인이 로그인했다면 따로 하실 일은 없습니다.<br>본인이 로그인하지 않았다면 Level4 계정의 비밀번호를 바로 바꾸십시오.</p>
+<p><a href="https://sso.level4.kr/my" style="display:inline-block;background:#1d6fb8;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600">Level4 계정 관리</a></p>
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0">
+<p style="color:#6b7280;font-size:13px" lang="en">Someone signed in to the {{ realm_name }} organization chat on Level4 Chat with your account.
+If it was you, there is nothing to do. If not, change your Level4 account password now at <a href="https://sso.level4.kr/my">sso.level4.kr/my</a>.</p>
+<p style="color:#9ca3af;font-size:12px"><a href="{{ unsubscribe_link }}" style="color:#9ca3af">로그인 알림 받지 않기</a> <span lang="en">/ Stop login notices</span></p>
+</div>
+</body>
+</html>

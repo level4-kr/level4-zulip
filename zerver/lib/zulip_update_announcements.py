@@ -859,6 +859,9 @@ def send_messages_and_update_level(
 
 
 def send_zulip_update_announcements(skip_delay: bool, progress: bool = False) -> None:
+    # Level4 Chat: Zulip's own update announcements are not sent, neither to a
+    # channel nor as direct messages to the administrators.
+    return
     latest_zulip_update_announcements_level = get_latest_zulip_update_announcements_level()
     realms = get_realms_behind_zulip_update_announcements_level(
         level=latest_zulip_update_announcements_level
