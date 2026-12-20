@@ -36,6 +36,7 @@ from zerver.models import (
     UserProfile,
 )
 from zerver.models.groups import SystemGroups
+from zerver.models.realms import level4_color_for_new_realm
 from zerver.models.presence import PresenceSequence
 from zerver.models.realm_audit_logs import AuditLogEventType
 from zerver.models.scheduled_jobs import ScheduledMessage
@@ -237,6 +238,8 @@ def do_create_realm(
             assert plan_type != Realm.PLAN_TYPE_LIMITED
             assert plan_type is not None or not settings.BILLING_ENABLED
         kwargs["enable_spectator_access"] = enable_spectator_access
+
+    kwargs["level4_color"] = level4_color_for_new_realm()
 
     if date_created is not None:
         # The date_created parameter is intended only for use by test

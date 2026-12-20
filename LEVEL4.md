@@ -44,6 +44,20 @@ SETTING_MOBILE_URL_SCHEME: "kr.level4.chat"
 `level4_mobile_url_scheme`, so an app that serves several servers knows
 which callback to wait for.
 
+## Organization colour
+
+Each organization has a colour, `level4_color` (`#rrggbb`), which the Level4
+Chat apps paint their navigation with, so that organizations are easy to
+tell apart. A new organization starts with one of `LEVEL4_COLORS`
+(`zerver/models/realms.py`), one that the fewest organizations have; the
+migration that adds it gives every organization one the same way.
+
+- `POST /register` returns it as `realm_level4_color`, and a change comes
+  as a `realm`/`update` event with the property `level4_color`.
+- Administrators change it with `PATCH /api/v1/realm`, `level4_color=#rrggbb`.
+- `/api/v1/server_settings` on an organization returns it as
+  `level4_realm_color`, for an app to show before logging in.
+
 ## Building with docker-zulip
 
 docker-zulip builds Zulip from a Git URL and ref:

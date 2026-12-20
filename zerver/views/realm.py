@@ -156,6 +156,9 @@ def update_realm(
     inline_image_preview: Json[bool] | None = None,
     inline_url_embed_preview: Json[bool] | None = None,
     invite_required: Json[bool] | None = None,
+    level4_color: Annotated[
+        str | None, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$", to_lower=True)
+    ] = None,
     jitsi_server_url_raw: Annotated[
         Json[str] | None,
         AfterValidator(check_jitsi_url),
