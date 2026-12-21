@@ -10,7 +10,7 @@ from zerver.decorator import require_bot_user
 from zerver.lib.exceptions import JsonableError
 from zerver.lib.level4_share import Share, get_share, set_share
 from zerver.lib.response import json_success
-from zerver.lib.typed_endpoint import typed_endpoint
+from zerver.lib.typed_endpoint import typed_endpoint, typed_endpoint_without_parameters
 from zerver.models import Recipient, Stream, Subscription, UserProfile
 
 
@@ -30,7 +30,7 @@ def owner_channels(owner: UserProfile) -> list[dict[str, object]]:
 
 
 @require_bot_user
-@typed_endpoint
+@typed_endpoint_without_parameters
 def get_assistant_share(request: HttpRequest, user_profile: UserProfile) -> HttpResponse:
     owner = owner_of(user_profile)
     share = get_share(user_profile)
