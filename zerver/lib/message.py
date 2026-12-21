@@ -194,6 +194,8 @@ class SendMessageRequest:
     reminder_note: str | None = None
     # Computed during do_send_messages, for the POST /messages response.
     message_url: str | None = None
+    # Level4 Chat: assistants the message goes to on their owner's behalf (zerver/lib/level4_share.py).
+    level4_shared_bot_ids: set[int] = field(default_factory=set)
     message_link: str | None = None
 
 

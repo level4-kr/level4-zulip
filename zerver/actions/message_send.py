@@ -45,6 +45,7 @@ from zerver.lib.exceptions import (
     TopicWildcardMentionNotAllowedError,
 )
 from zerver.lib.internal_event_types import InternalMessageEvent
+from zerver.lib.level4_share import SHARED_FLAG, shared_bot_ids
 from zerver.lib.markdown import MessageRenderingResult, render_message_markdown
 from zerver.lib.markdown import version as markdown_version
 from zerver.lib.mention import MentionBackend, MentionData, silent_mention_syntax_for_user
@@ -810,6 +811,10 @@ def build_message_send_dict(
     mentioned_bot_user_ids = default_bot_user_ids & mentioned_user_ids
     info.um_eligible_user_ids |= mentioned_bot_user_ids
 
+    # Level4 Chat: the assistants whose owner is a recipient and shares this conversation with them.
+    level4_shared_bot_ids = shared_bot_ids(message, info.um_eligible_user_ids)
+    info.um_eligible_user_ids |= level4_shared_bot_ids
+
     # Whether the sender may see the channel's name, so the response URL
     # references the channel by name rather than just its ID. Reuses the
     # subscription and group data already loaded to authorize the send, so
@@ -868,6 +873,7 @@ def build_message_send_dict(
         topic_participant_user_ids=topic_participant_user_ids,
         recipients_for_user_creation_events=recipients_for_user_creation_events,
         dm_involved_user_ids=dm_involved_user_ids,
+        level4_shared_bot_ids=level4_shared_bot_ids,
     )
 
     return message_send_dict
@@ -1120,6 +1126,10 @@ def do_send_messages(
 
         for um in user_messages:
             user_message_flags[send_request.message.id][um.user_profile_id] = um.flags_list()
+        # Level4 Chat: the event tells a shared copy from a message to the assistant (not stored).
+        for bot_id in send_request.level4_shared_bot_ids:
+            if bot_id in user_message_flags[send_request.message.id]:
+                user_message_flags[send_request.message.id][bot_id].append(SHARED_FLAG)
 
         ums.extend(user_messages)
 

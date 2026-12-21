@@ -69,6 +69,7 @@ from zerver.views.invite import (
     revoke_multiuse_invite,
     revoke_user_invite,
 )
+from zerver.views.level4_share import get_assistant_share, update_assistant_share
 from zerver.views.llms_txt import llms_txt
 from zerver.views.message_edit import (
     delete_message_backend,
@@ -474,6 +475,8 @@ v1_api_and_json_patterns = [
     ),
     # bot_storage -> zerver.views.storage
     rest_path("bot_storage", PUT=update_storage, GET=get_storage, DELETE=remove_storage),
+    # level4/assistant_share -> zerver.views.level4_share (Level4 Chat)
+    rest_path("level4/assistant_share", GET=get_assistant_share, PUT=update_assistant_share),
     # Endpoint used by mobile devices to register their push
     # notification credentials
     rest_path(
