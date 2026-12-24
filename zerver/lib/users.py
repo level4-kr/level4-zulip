@@ -761,6 +761,11 @@ def check_can_access_user(
     if user_profile.id == target_user.id:
         return True
 
+    # Level4 Chat: a bot and its owner always see each other (a person's assistant
+    # in Friends, a guest, checks whom it works for before they share a channel).
+    if user_profile.id == target_user.bot_owner_id or target_user.id == user_profile.bot_owner_id:
+        return True
+
     if not user_access_restricted_in_realm(target_user, realm):
         return True
 
@@ -1035,6 +1040,9 @@ def get_accessible_user_ids(
     # This does not include bots, because either the caller
     # wants only human users or it handles bots separately.
     accessible_user_ids = {user_profile.id} | users_sharing_any_subscription
+    # Level4 Chat: a bot sees its owner (check_can_access_user).
+    if user_profile.bot_owner_id is not None:
+        accessible_user_ids.add(user_profile.bot_owner_id)
 
     return accessible_user_ids
 
