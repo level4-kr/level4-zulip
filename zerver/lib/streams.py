@@ -632,7 +632,10 @@ def check_stream_access_based_on_can_send_message_group(
     if stream.can_send_message_group_id in user_group_membership_details.user_recursive_group_ids:
         return
 
-    if sender.is_bot and sender.bot_owner is not None:
+    # Level4 Chat: a guest bot (a person's assistant in Friends, present in each of
+    # their conversations from the start) posts only where it was itself let in,
+    # not wherever its owner may.
+    if sender.is_bot and sender.bot_owner is not None and not sender.is_guest:
         bot_owner_recursive_group_ids = set(
             get_recursive_membership_groups(sender.bot_owner).values_list("id", flat=True)
         )
