@@ -1236,6 +1236,10 @@ class Realm(models.Model):
         return self.upload_quota_gb << 30
 
     def get_max_file_upload_size_mebibytes(self) -> int:
+        # Level4 Chat: Friends, where people send each other files as in a
+        # messenger (kept 90 days), takes files up to 500 MiB.
+        if self.string_id == "friends":
+            return 500
         plan_type = self.plan_type
         if plan_type == Realm.PLAN_TYPE_SELF_HOSTED:
             return settings.MAX_FILE_UPLOAD_SIZE
