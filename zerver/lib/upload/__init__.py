@@ -274,7 +274,13 @@ def sanitize_name(value: str, *, strict: bool = False) -> str:
 
     """
     if strict:
-        value = re.sub(r"[^A-Za-z0-9_ .-]", "", value).strip()
+        stripped = re.sub(r"[^A-Za-z0-9_ .-]", "", value).strip()
+        # A name whose stem is entirely non-ASCII (e.g., "日本語.txt")
+        # would be left as just its extension, which reads as a hidden
+        # file (".txt"); give it a stem instead.
+        if stripped.startswith(".") and not value.lstrip().startswith("."):
+            stripped = "uploaded-file" + stripped
+        value = stripped
     else:
         value = unicodedata.normalize("NFKC", value)
         value = re.sub(r"[^\w\s.-]", "", value).strip()

@@ -207,6 +207,19 @@ class TusdPreCreateTest(ZulipTestCase):
         result_json = result.json()
         self.assertTrue(result_json["ChangeFileInfo"]["ID"].endswith("/some-thing-...-like-this"))
 
+    def test_sanitize_non_ascii_filename(self) -> None:
+        self.login("hamlet")
+        request = self.request()
+        request.event.upload.meta_data["filename"] = "회의록.pdf"
+        result = self.client_post(
+            "/api/internal/tusd",
+            request.model_dump(),
+            content_type="application/json",
+        )
+        self.assertEqual(result.status_code, 200)
+        result_json = result.json()
+        self.assertTrue(result_json["ChangeFileInfo"]["ID"].endswith("/uploaded-file.pdf"))
+
     @override_settings(MAX_FILE_UPLOAD_SIZE=1)  # In MB
     def test_file_too_big_failure(self) -> None:
         self.login("hamlet")

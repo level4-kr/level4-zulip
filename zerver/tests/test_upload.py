@@ -2613,6 +2613,17 @@ class SanitizeNameTests(ZulipTestCase):
             sanitize_name('~/."\\`\\?*"u0`000ssh/test.t**{}ar.gz'), ".u0000sshtest.tar.gz"
         )
 
+    def test_strict_file_name(self) -> None:
+        self.assertEqual(sanitize_name("test.txt", strict=True), "test.txt")
+        self.assertEqual(sanitize_name("snowman☃.txt", strict=True), "snowman.txt")
+        self.assertEqual(sanitize_name(".hidden", strict=True), ".hidden")
+        self.assertEqual(sanitize_name(".hidden.txt", strict=True), ".hidden.txt")
+        # A stem of only non-ASCII characters does not leave a hidden file.
+        self.assertEqual(sanitize_name("테스트.txt", strict=True), "uploaded-file.txt")
+        self.assertEqual(sanitize_name("日本語.tar.gz", strict=True), "uploaded-file.tar.gz")
+        self.assertEqual(sanitize_name("テスト", strict=True), "uploaded-file")
+        self.assertEqual(sanitize_name("2024年 report.pdf", strict=True), "2024-report.pdf")
+
     def test_long_file_name(self) -> None:
         self.assertEqual(sanitize_name("a" * 300 + ".txt"), "a" * 251 + ".txt")
         self.assertEqual(sanitize_name("test." + "a" * 300), "test." + "a" * 250)
