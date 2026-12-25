@@ -26,7 +26,7 @@ Zulip 서버 관리자를 위한 안내입니다.
 
 Level4 패치는 이 주소 하나만 바꿉니다.
 설정 `REALM_MOBILE_URL_SCHEMES`에 등록한 조직은 `<앱 ID>://login?...`으로 돌려보내고,
-등록하지 않은 조직은 지금처럼 `zulip://`을 씁니다.
+등록하지 않은 조직은 지금처럼 `zulip://`을 사용합니다.
 바뀌는 곳은 `zerver/views/auth.py`의 `create_response_for_otp_flow` 한 군데입니다
 (커밋 [9ef5527](https://github.com/level4-kr/level4-zulip/commit/9ef5527a89ddc8094c07a6f4c0e0295ef55a5391)).
 
@@ -67,7 +67,7 @@ DARI는 지금처럼 Zulip 서버(`/complete/oidc/`)로 돌아오고, 앱으로 
    ```
 
    Git에서 업그레이드하면 프런트엔드를 새로 빌드하므로 정식 릴리스 업그레이드보다 오래 걸리고
-   메모리도 더 씁니다(Zulip 문서의 "Upgrading from a Git repository" 참고).
+   메모리도 더 사용합니다(Zulip 문서의 "Upgrading from a Git repository" 참고).
 
 ### 방법 B. docker-zulip
 
